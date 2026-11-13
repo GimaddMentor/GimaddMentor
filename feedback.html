@@ -1442,6 +1442,9 @@
       if (warmRows.length){
         state.items = warmRows;
         state.ready = true;
+        state._mantleDown = true;
+        state.dbMode = "local";
+        setFootnote();
         render();
       }
     } catch(e){}
