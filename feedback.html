@@ -380,6 +380,8 @@
       translating: "Traduciendo…",
       syncFail: "No se pudo sincronizar el tablero compartido. Trabajando en este navegador.",
       syncFailRate: "El almacén compartido está temporalmente saturado. Reintentando en unos minutos…",
+      syncFailSavedLocal: "El almacén compartido no responde. Guardado en este navegador; se sincronizará al volver.",
+      syncRestoredLocal: "Tablero recuperado desde la copia local. Se sincronizará cuando el almacén vuelva.",
       anon: "Anon.",
       untitled: "(sin título)",
       pri_bloqueante: "Bloqueante",
@@ -470,6 +472,8 @@
       translating: "Перевод…",
       syncFail: "Не удалось синхронизировать общую доску. Работа в этом браузере.",
       syncFailRate: "Общее хранилище временно перегружено. Повтор через несколько минут…",
+      syncFailSavedLocal: "Общее хранилище не отвечает. Сохранено в этом браузере; синхронизируется позже.",
+      syncRestoredLocal: "Доска восстановлена из локальной копии. Синхронизируется, когда хранилище вернётся.",
       anon: "Анон.",
       untitled: "(без названия)",
       pri_bloqueante: "Блокирующий",
@@ -729,13 +733,18 @@
   }
 
   function mantlePath(path, method, body){
-    var url, opts;
+    var url, opts, timer = null, ctrl = null;
     if (path.indexOf("list/") === 0){
       url = "https://mantledb.sh/v2/" + path;
     } else {
       url = MANTLE_BASE + "/" + path;
     }
     opts = { method: method || "GET", headers: { "X-Mantle-Key": MANTLE_KEY, "Accept": "application/json" } };
+    if (typeof AbortController !== "undefined"){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 12000);
+    }
     if (body !== undefined){
       opts.headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
@@ -747,6 +756,7 @@
           err.status = res.status;
           err.body = txt;
           if (res.status === 429 || /rate limit/i.test(txt || "")) err.rateLimited = true;
+          if (res.status === 502 || res.status === 503 || res.status === 504) err.offline = true;
           throw err;
         });
       }
@@ -754,7 +764,45 @@
       var ct = res.headers.get("content-type") || "";
       if (ct.indexOf("json") === -1) return res.text();
       return res.json();
+    }).catch(function(err){
+      if (err && (err.name === "AbortError" || /aborted/i.test(String(err.message || "")))){
+        var timeoutErr = new Error("timeout");
+        timeoutErr.offline = true;
+        timeoutErr.status = 504;
+        throw timeoutErr;
+      }
+      throw err;
+    }).finally(function(){
+      if (timer) clearTimeout(timer);
     });
+  }
+
+  function persistLocalMirror(){
+    var rows = (state.items || []).filter(function(it){ return !isDroppedTicket(it); }).map(compactTicket);
+    var payload = {at: new Date().toISOString(), v: 1, items: trimBackup(rows), gone: gonePayload()};
+    try { localStorage.setItem("gm_qa_bak_v1", JSON.stringify(payload)); } catch(e){}
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state.items || [])); } catch(e){}
+  }
+
+  function rowsFromBackupDoc(bak){
+    absorbGone((bak && bak.gone) || []);
+    return ((bak && bak.items) || []).filter(function(row){ return row && row.id && !isDroppedTicket(row); }).map(function(row){
+      return Object.assign({comments: row.comments || [], _full: true}, row, {
+        id: row.id,
+        _pack: row.pack || "",
+        hasRemoteShot: !!row.shot,
+        status: row.status || "pendiente"
+      });
+    });
+  }
+
+  function loadSeedBackup(){
+    var seedUrl = "feedback-bak.json";
+    try { seedUrl = new URL("feedback-bak.json", window.location.href).toString(); } catch(e){}
+    return fetch(seedUrl, {cache: "no-store"}).then(function(res){
+      if (!res.ok) return null;
+      return res.json();
+    }).catch(function(){ return null; });
   }
 
   function stripInternal(item){
@@ -970,7 +1018,7 @@
       var missing = ((bak && bak.items) || []).filter(function(row){
         return row && row.id && !have[String(row.id)] && !isDroppedTicket(row);
       });
-      if (!missing.length) return Promise.resolve(items);
+      if (!missing.length) return Promise.resolve(items || []);
       var restored = missing.map(function(row){
         return Object.assign({comments: row.comments || [], _full: true}, row, {
           id: row.id,
@@ -984,11 +1032,29 @@
       restored.forEach(function(it){
         if (!it._pack) it._pack = allocPackFor(it);
       });
+      persistLocalMirror();
+      if (state._mantleDown) return Promise.resolve(next);
       var packIds = {};
       restored.forEach(function(it){ if (it._pack) packIds[it._pack] = true; });
       var writes = Object.keys(packIds).map(function(p){ return savePack(p); });
       writes.push(saveMeta());
       return Promise.all(writes).then(function(){ return next; }).catch(function(){ return next; });
+    }
+    function fromLocalOrSeed(baseItems){
+      try {
+        var local = JSON.parse(localStorage.getItem("gm_qa_bak_v1") || "null");
+        if (local && local.items && local.items.length) return fromDoc(local);
+      } catch(e){}
+      try {
+        var cached = localLoad();
+        if (cached && cached.length){
+          return fromDoc({items: cached.map(compactTicket), gone: gonePayload()});
+        }
+      } catch(e){}
+      return loadSeedBackup().then(function(seed){
+        if (seed && seed.items && seed.items.length) return fromDoc(seed);
+        return baseItems || [];
+      });
     }
     return mantlePath("bak", "GET").then(function(bak){
       var local = null;
@@ -997,13 +1063,12 @@
         absorbGone((local && local.gone) || []);
         bak = {items: mergeTicketRows((bak && bak.items) || [], local.items, []), gone: gonePayload()};
       }
-      return fromDoc(bak);
+      return fromDoc(bak).then(function(rows){
+        if (rows && rows.length) return rows;
+        return fromLocalOrSeed(rows);
+      });
     }).catch(function(){
-      try {
-        var local = JSON.parse(localStorage.getItem("gm_qa_bak_v1") || "null");
-        if (local && local.items) return fromDoc(local);
-      } catch(e){}
-      return items;
+      return fromLocalOrSeed(items || []);
     });
   }
 
@@ -1041,13 +1106,19 @@
 
   function discoverPackPaths(){
     return Promise.all([
-      mantlePath("list/" + MANTLE_NS, "GET").catch(function(){ return null; }),
-      mantlePath("meta", "GET").catch(function(){ return null; })
+      mantlePath("list/" + MANTLE_NS, "GET").catch(function(err){ return {__err: err}; }),
+      mantlePath("meta", "GET").catch(function(err){ return {__err: err}; })
     ]).then(function(pair){
-      absorbGone((pair[1] && pair[1].gone) || []);
-      var fromList = ((pair[0] && pair[0].entries) || []).map(function(e){ return e.path; });
-      var fromMeta = (pair[1] && pair[1].packs) || [];
+      var listDoc = pair[0] && !pair[0].__err ? pair[0] : null;
+      var metaDoc = pair[1] && !pair[1].__err ? pair[1] : null;
+      state._mantleDown = !listDoc && !metaDoc;
+      if (metaDoc) absorbGone(metaDoc.gone || []);
+      var fromList = ((listDoc && listDoc.entries) || []).map(function(e){ return e.path; });
+      var fromMeta = (metaDoc && metaDoc.packs) || [];
       return uniquePackPaths(fromList.concat(fromMeta));
+    }).catch(function(){
+      state._mantleDown = true;
+      return [];
     });
   }
 
@@ -1142,31 +1213,55 @@
     toastTimer = setTimeout(function(){ root.innerHTML = ""; }, ms || 2600);
   }
 
-  function setupLocalStore(){
+  function setupLocalStore(seedItems){
     state.dbMode = "local";
-    state.items = localLoad();
+    var items = (seedItems && seedItems.length) ? seedItems : localLoad();
+    if (!items.length){
+      try {
+        var bak = JSON.parse(localStorage.getItem("gm_qa_bak_v1") || "null");
+        items = rowsFromBackupDoc(bak);
+      } catch(e){}
+    }
+    state.items = items || [];
     state.ready = true;
+    persistLocalMirror();
     setFootnote();
     render();
     store.add = function(data){
-      var items = localLoad();
-      var item = Object.assign({id: uid(), createdAt: new Date().toISOString(), comments: []}, data);
-      items.unshift(item);
-      localSave(items);
+      var item = Object.assign({id: uid(), createdAt: new Date().toISOString(), comments: [], _full: true}, data);
+      if (!item._pack) item._pack = allocPackFor(item);
+      state.items.unshift(item);
+      persistLocalMirror();
+      localSave(state.items);
+      lastIndexFp = indexFingerprint(state.items);
+      render();
+      return Promise.resolve();
     };
     store.update = function(id, patch){
-      var items = localLoad();
-      var idx = items.findIndex(function(i){ return i.id === id; });
+      if (isGone(id)) return Promise.resolve();
+      if (patch && patch.status === "verificado") return store.remove(id);
+      var idx = state.items.findIndex(function(i){ return sameId(i.id, id); });
       if (idx > -1){
-        items[idx] = Object.assign({}, items[idx], patch, {updatedAt: new Date().toISOString()});
-        localSave(items);
+        state.items[idx] = Object.assign({}, state.items[idx], patch, {updatedAt: new Date().toISOString(), _full: true});
+        persistLocalMirror();
+        localSave(state.items);
+        lastIndexFp = indexFingerprint(state.items);
+        lastBoardSig = "";
+        render();
       }
+      return Promise.resolve();
     };
     store.remove = function(id){
       absorbGone([id]);
-      localSave(localLoad().filter(function(i){ return i.id !== id; }));
+      state.items = state.items.filter(function(i){ return !sameId(i.id, id); });
+      persistLocalMirror();
+      localSave(state.items);
+      lastIndexFp = indexFingerprint(state.items);
+      lastBoardSig = "";
+      render();
+      return Promise.resolve();
     };
-    localListeners.push(function(items){ state.items = items; render(); });
+    localListeners.push(function(next){ state.items = next; render(); });
   }
 
   function mergeIncoming(incoming){
@@ -1231,7 +1326,7 @@
 
   function fetchAllTickets(){
     return discoverPackPaths().then(function(paths){
-      if (!paths.length) return [];
+      if (!paths.length) return resurrectFromBackup([]);
       return Promise.all(paths.map(function(p){
         return mantlePath(p, "GET").then(function(doc){
           return itemsFromPackDoc(doc, p);
@@ -1241,6 +1336,8 @@
       }).then(function(items){
         return resurrectFromBackup(items);
       });
+    }).catch(function(){
+      return resurrectFromBackup([]);
     });
   }
 
@@ -1262,8 +1359,8 @@
   function scheduleSync(ms){
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function(){
-      if (state.dbMode !== "db" || document.hidden){
-        scheduleSync(SYNC_MS);
+      if (document.hidden){
+        scheduleSync(Math.min(ms || SYNC_MS, 60000));
         return;
       }
       refreshBoard().catch(function(){});
@@ -1277,22 +1374,27 @@
       var fp = indexFingerprint(items);
       var busy = uiBusy();
       if (fp === lastIndexFp && state.ready){
-        clearBanner();
-        state.dbMode = "db";
+        if (state.dbMode === "db") clearBanner();
         setFootnote();
         syncBackoffMs = SYNC_MS;
         maybeHeartbeat();
-        scheduleSync(SYNC_MS);
+        scheduleSync(state.dbMode === "local" ? 60000 : SYNC_MS);
         return;
       }
       lastIndexFp = fp;
       mergeIncoming(items);
-      clearBanner();
-      state.dbMode = "db";
+      persistLocalMirror();
+      if (state._mantleDown){
+        state.dbMode = "local";
+        showBanner((items && items.length) ? t("syncRestoredLocal") : t("syncFail"));
+      } else {
+        clearBanner();
+        state.dbMode = "db";
+      }
       setFootnote();
       syncBackoffMs = SYNC_MS;
       maybeHeartbeat();
-      scheduleSync(SYNC_MS);
+      scheduleSync(state.dbMode === "local" ? 60000 : SYNC_MS);
       if (busy){
         renderStats();
         return;
@@ -1308,14 +1410,26 @@
         scheduleSync(syncBackoffMs);
         return;
       }
-      showBanner(t("syncFail"));
-      /* Si ya hay datos en memoria, no tirar a local vacío; reintentar. */
-      if (state.items && state.items.length){
+      return resurrectFromBackup(state.items || []).then(function(items){
+        if (items && items.length){
+          mergeIncoming(items);
+          persistLocalMirror();
+          state.dbMode = "local";
+          state.ready = true;
+          showBanner(t("syncRestoredLocal"));
+          setFootnote();
+          render();
+          scheduleSync(Math.min(syncBackoffMs || SYNC_MS, 60000));
+          return;
+        }
+        showBanner(t("syncFail"));
+        if (state.items && state.items.length){
+          scheduleSync(SYNC_MS);
+          return;
+        }
+        setupLocalStore();
         scheduleSync(SYNC_MS);
-        return;
-      }
-      setupLocalStore();
-      scheduleSync(SYNC_MS);
+      });
     });
   }
 
@@ -1331,10 +1445,11 @@
       var packId = allocPackFor(item);
       item._pack = packId;
       state.items.unshift(item);
+      persistLocalMirror();
       var writes = [];
       if (!item.screenshotUrl && item.screenshotFull){
         writes.push(saveFullShot(id, item.screenshotFull).catch(function(err){
-          if (isQuotaError(err)) item.hasRemoteShot = false;
+          if (isQuotaError(err) || err.offline) item.hasRemoteShot = false;
           else throw err;
         }));
       }
@@ -1342,12 +1457,25 @@
       writes.push(persistIndex());
       return Promise.all(writes).then(function(){
         lastIndexFp = indexFingerprint(state.items);
+        clearBanner();
+        state.dbMode = "db";
+        setFootnote();
         render();
       }).catch(function(err){
         console.error(err);
-        state.items = state.items.filter(function(i){ return !sameId(i.id, id); });
-        showToast(isQuotaError(err) ? t("saveFailLimit") : t("saveFail"));
-        throw err;
+        if (isQuotaError(err)){
+          state.items = state.items.filter(function(i){ return !sameId(i.id, id); });
+          persistLocalMirror();
+          showToast(t("saveFailLimit"));
+          throw err;
+        }
+        persistLocalMirror();
+        state.dbMode = "local";
+        showBanner(t("syncFailSavedLocal"));
+        showToast(t("syncFailSavedLocal"), 4000);
+        lastIndexFp = indexFingerprint(state.items);
+        setFootnote();
+        render();
       });
     };
     store.update = function(id, patch){
@@ -1387,19 +1515,33 @@
           throw err;
         }));
       }
+      persistLocalMirror();
       writes.push(savePack(merged._pack));
       if (oldPack && oldPack !== merged._pack) writes.push(savePack(oldPack, [id]));
       writes.push(persistIndex());
       return Promise.all(writes).then(function(){
         lastIndexFp = indexFingerprint(state.items);
         lastBoardSig = "";
+        clearBanner();
+        state.dbMode = "db";
+        setFootnote();
         render();
       }).catch(function(err){
         console.error(err);
-        if (idx > -1 && prev) state.items[idx] = prev;
-        showToast(isQuotaError(err) ? t("saveFailLimit") : t("saveFail"));
+        if (isQuotaError(err)){
+          if (idx > -1 && prev) state.items[idx] = prev;
+          showToast(t("saveFailLimit"));
+          render();
+          throw err;
+        }
+        persistLocalMirror();
+        state.dbMode = "local";
+        showBanner(t("syncFailSavedLocal"));
+        showToast(t("syncFailSavedLocal"), 4000);
+        lastIndexFp = indexFingerprint(state.items);
+        lastBoardSig = "";
+        setFootnote();
         render();
-        throw err;
       });
     };
     store.remove = function(id){
@@ -1409,6 +1551,7 @@
       state.items = state.items.filter(function(i){ return !sameId(i.id, id); });
       lastBoardSig = "";
       lastIndexFp = indexFingerprint(state.items);
+      persistLocalMirror();
       render();
       var writes = [];
       if (packId) writes.push(savePack(packId, [id]));
@@ -1416,9 +1559,14 @@
       writes.push(persistIndex([id]));
       return Promise.all(writes).then(function(){
         lastIndexFp = indexFingerprint(state.items);
+        clearBanner();
+        state.dbMode = "db";
+        setFootnote();
       }).catch(function(){
-        showToast(t("saveFail"));
-        if (packId) return savePack(packId, [id]).then(function(){ return persistIndex([id]); });
+        persistLocalMirror();
+        state.dbMode = "local";
+        showBanner(t("syncFailSavedLocal"));
+        setFootnote();
       });
     };
   }
