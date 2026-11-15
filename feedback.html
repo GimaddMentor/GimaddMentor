@@ -682,10 +682,25 @@
     var nodes = document.querySelectorAll("[data-i18n-text]");
     nodes.forEach(function(el){
       var src = el.getAttribute("data-i18n-text");
+      if (src == null) return;
+      if ((el.tagName === "TEXTAREA" || el.tagName === "INPUT") && document.activeElement === el) return;
       translateText(src, state.lang).then(function(out){
-        if (el.getAttribute("data-i18n-text") === src && el.textContent !== out) el.textContent = out;
+        if (el.getAttribute("data-i18n-text") !== src) return;
+        if (el.tagName === "TEXTAREA" || el.tagName === "INPUT"){
+          if (document.activeElement === el) return;
+          if (el.value !== out) el.value = out;
+          return;
+        }
+        if (el.textContent !== out) el.textContent = out;
       });
     });
+  }
+
+  function detailDescSource(el){
+    if (!el) return "";
+    if (document.activeElement === el || el.getAttribute("data-i18n-editing") === "1") return el.value;
+    var src = el.getAttribute("data-i18n-text");
+    return src != null ? src : el.value;
   }
 
   function indexFingerprint(items){
@@ -2093,7 +2108,7 @@
         + '<div class="modal-head"><span class="chip chip-' + escapeHtml(it.priority||"media") + '">' + escapeHtml(priLabel(it.priority)) + '</span><h2 data-i18n-text="' + escapeHtml(it.title||"") + '">' + escapeHtml(it.title||"") + '</h2><button class="close-x" data-close="detail">✕</button></div>'
         + '<div class="modal-body">'
           + '<div class="field"><label>' + escapeHtml(t("fieldModule")) + "</label><select id=\"detailModule\">" + moduleOptionsHtml(it.module) + "</select></div>"
-          + '<div class="field"><label>' + escapeHtml(t("fieldDesc")) + '</label><textarea id="detailDesc" rows="3" placeholder="' + escapeHtml(t("descPh")) + '">' + escapeHtml(it.description || "") + "</textarea></div>"
+          + '<div class="field"><label>' + escapeHtml(t("fieldDesc")) + '</label><textarea id="detailDesc" rows="3" placeholder="' + escapeHtml(t("descPh")) + '" data-i18n-text="' + escapeHtml(it.description || "") + '">' + escapeHtml(it.description || "") + "</textarea></div>"
           + '<div class="field"><label>' + escapeHtml(t("addShot")) + "</label>"
             + (safeImg(bestShot(it)) ? imgHtml(bestShot(it), "zoomable", ' style="width:100%;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;"') : "")
             + dropzoneHtml(null, null, {id:"detailDropzone", inputId:"detailFileInput", hintKey:"dropReplace"})
@@ -2176,7 +2191,7 @@
       var openItem = state.items.filter(function(i){ return sameId(i.id, state.openId); })[0];
       var descEl = document.getElementById("detailDesc");
       var modEl = document.getElementById("detailModule");
-      if (openItem && descEl) openItem.description = descEl.value;
+      if (openItem && descEl) openItem.description = detailDescSource(descEl);
       if (openItem && modEl) openItem.module = modEl.value;
       rememberCommentDraft();
     }
@@ -2200,13 +2215,29 @@
     var el = document.getElementById("detailDesc");
     var it = state.items.filter(function(i){ return sameId(i.id, id); })[0];
     if (!it) return;
-    var text = (el ? el.value : (it.description || "")).trim();
+    var text = (el ? detailDescSource(el) : (it.description || "")).trim();
     var saved = String(it._descSaved != null ? it._descSaved : (it.description || "")).trim();
-    if (saved === text) return;
+    if (saved === text){
+      if (el){
+        el.setAttribute("data-i18n-text", text);
+        el.removeAttribute("data-i18n-editing");
+        applyContentTranslations();
+      }
+      return;
+    }
     it._descSaved = text;
+    it.description = text;
+    if (el){
+      el.setAttribute("data-i18n-text", text);
+      el.removeAttribute("data-i18n-editing");
+    }
     Promise.resolve(store.update(id, {description: text})).then(function(){
       var fresh = state.items.filter(function(i){ return sameId(i.id, id); })[0];
-      if (fresh) fresh._descSaved = text;
+      if (fresh){
+        fresh._descSaved = text;
+        fresh.description = text;
+      }
+      applyContentTranslations();
       showToast(t("noteSaved"));
     }).catch(function(){
       var fresh = state.items.filter(function(i){ return sameId(i.id, id); })[0];
@@ -2403,6 +2434,13 @@
 
   document.addEventListener("input", function(e){
     if (e.target && e.target.id === "commentInput") rememberCommentDraft();
+  });
+
+  document.addEventListener("focusin", function(e){
+    if (!(e.target && e.target.id === "detailDesc")) return;
+    var src = e.target.getAttribute("data-i18n-text");
+    e.target.setAttribute("data-i18n-editing", "1");
+    if (src != null) e.target.value = src;
   });
 
   document.addEventListener("focusout", function(e){
