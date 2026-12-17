@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<script>document.documentElement.classList.add("gm-locked");</script>
+<script src="gate.js"></script>
+<title>Roadmap futuro · Gimadd Mentor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#fff; --soft:#f1f5f9; --border:#d9e3ee;
+  --ink:#0f172a; --mute:#475569; --faint:#7c8b99;
+  --primary:#0369a1; --primary-dark:#0c4a6e; --primary-soft:#e0f2fe;
+  --accent:#f2ec1f; --accent-ink:#121212;
+  --p0:#7a1f3d; --p0-soft:#f6e3ea; --p1:#c98a1f; --p1-soft:#faefdb;
+  --p2:#0369a1; --p2-soft:#e0f2fe; --p3:#64748b; --p3-soft:#eef2f6;
+  --ok:#15803d; --ok-soft:#e3f2e8; --warn:#b45309; --warn-soft:#fff4e5;
+  --ai:#4c1d95; --ai-soft:#f3e8ff;
+  --shadow:0 1px 2px rgba(15,30,55,.06),0 6px 20px -8px rgba(15,30,55,.18);
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1220; --surface:#132033; --soft:#18263c; --border:#2a3c55;
+    --ink:#e8eef6; --mute:#b4c2d4; --faint:#7f91a8;
+    --primary:#38bdf8; --primary-dark:#0ea5e9; --primary-soft:#0c2a3d;
+    --p0:#e57373; --p0-soft:#3a1f22; --p1:#e3b563; --p1-soft:#3a2f18;
+    --p2:#38bdf8; --p2-soft:#0c2a3d; --p3:#94a3b8; --p3-soft:#1a2738;
+    --ok:#7fca97; --ok-soft:#1c3324; --warn:#f0b56a; --warn-soft:#3a2d18;
+    --ai:#c4b5fd; --ai-soft:#2e1065;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -10px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Barlow Semi Condensed","DM Sans",sans-serif;font-weight:700;margin:0;letter-spacing:.01em}
+a{color:var(--primary);font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit} [hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+.topbar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:18px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(155deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);flex:none}
+.brand-mark svg{width:20px;height:20px}
+.brand-text h1{font-size:22px;line-height:1.1}
+.brand-text p{margin:2px 0 0;font-size:12.5px;color:var(--faint)}
+.nav-links{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:4px}
+.nav-links a{font-size:12px;font-weight:600}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.reporter{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.reporter input,.toolbar select,.toolbar input,textarea,input[type=text],input[type=url],input[type=search],select{
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px
+}
+.reporter input{width:150px}
+.reporter input:focus,.toolbar select:focus,.toolbar input:focus,textarea:focus,input:focus,select:focus{outline:2px solid var(--primary);outline-offset:1px}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent);color:var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-family:"Barlow Semi Condensed",sans-serif;line-height:1}
+.stat span{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar .spacer{flex:1}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-ai{background:var(--ai-soft);border-color:color-mix(in srgb,var(--ai) 35%,transparent);color:var(--ai)}
+.btn-danger{color:#b91c1c}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.card-head{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer}
+.card-head:hover{background:var(--soft)}
+.pri{flex:none;min-width:42px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:6px 8px;font-family:"IBM Plex Mono",monospace}
+.pri-P0{background:var(--p0-soft);color:var(--p0)}.pri-P1{background:var(--p1-soft);color:var(--p1)}
+.pri-P2{background:var(--p2-soft);color:var(--p2)}.pri-P3{background:var(--p3-soft);color:var(--p3)}
+.card-main{flex:1;min-width:0}
+.card-main h3{font-size:16px;line-height:1.25;margin:0 0 4px}
+.card-main .desc{font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--soft);color:var(--mute);border:1px solid var(--border)}
+.chip-ok{background:var(--ok-soft);color:var(--ok)}.chip-warn{background:var(--warn-soft);color:var(--warn)}.chip-ai{background:var(--ai-soft);color:var(--ai)}
+.score{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);white-space:nowrap;padding-top:4px}
+.card-body{display:none;border-top:1px solid var(--border);padding:16px;background:linear-gradient(180deg,var(--soft),var(--surface))}
+.card.open .card-body{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.field textarea{min-height:84px;resize:vertical}
+.field.full{grid-column:1/-1}
+.ai-box{border:1px solid color-mix(in srgb,var(--ai) 30%,transparent);background:var(--ai-soft);border-radius:12px;padding:14px;margin:8px 0 14px}
+.ai-box h4{margin:0 0 8px;font-size:14px;color:var(--ai);display:flex;align-items:center;gap:8px}
+.refs{display:flex;flex-direction:column;gap:8px}
+.ref-row{display:grid;grid-template-columns:110px 1fr 1fr auto;gap:6px;align-items:center}
+@media (max-width:700px){.ref-row{grid-template-columns:1fr}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px}
+.footnote{margin-top:18px;font-size:12px;color:var(--faint)}
+.empty{text-align:center;padding:40px 16px;color:var(--faint);border:1px dashed var(--border);border-radius:var(--radius);background:var(--surface)}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:50;overflow:auto}
+.modal{width:min(720px,100%);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);margin:12px 0}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--border)}
+.modal-body{padding:16px 18px}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.close-x{border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--mute)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px;z-index:80}
+.help{font-size:12.5px;color:var(--mute);line-height:1.45;margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 16l3.5-8h2L14 16M7.2 12h4.6M16 8v8M16 8h2.2a2.2 2.2 0 010 4.4H16" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-text">
+        <div class="nav-links">
+          <a href="index.html">← Inicio</a>
+          <a href="feedback.html">Feedback QA</a>
+          <a href="feedback-legal.html">Checklist legal</a>
+        </div>
+        <h1>Roadmap futuro</h1>
+        <p>Funcionalidades post-MVP para gerencia y desarrollo · prioridad, referencias e IA</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="reporter"><span>Yo soy</span><input id="reporterInput" maxlength="40" placeholder="tu nombre"></div>
+      <button class="btn" id="btnExport" type="button">Exportar JSON</button>
+      <button class="btn btn-primary" id="btnNew" type="button">+ Nueva funcionalidad</button>
+    </div>
+  </div>
+  <div id="banner"></div>
+  <p class="help">Orden por defecto: prioridad (P0→P3) y luego valor de negocio. Cada ficha tiene descripción, enlaces de referencia (web/app/RRSS) y un bloque <strong>IA</strong> con dificultad, enfoque y riesgos. Los cambios se sincronizan con el equipo.</p>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <select id="filterPri"></select>
+    <select id="filterStatus"></select>
+    <select id="filterAudience"></select>
+    <select id="filterHorizon"></select>
+    <input type="search" id="filterSearch" placeholder="Buscar título, descripción, módulo…">
+    <select id="sortBy"></select>
+    <div class="spacer"></div>
+    <button class="btn" id="btnCollapse" type="button">Cerrar fichas</button>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="footnote" id="footnote"></p>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+window.GimaddGate.then(function(session){
+(function(){
+"use strict";
+var MANTLE_NS = "gimadd-mentor-qa-20261023";
+var MANTLE_KEY = "b84b1187f396c12e5857a242314a1364481528e4a786afd34dd931c27aa67828";
+var MANTLE_BASE = "https://mantledb.sh/v2/" + MANTLE_NS;
+var ROADMAP_PATH = "roadmap";
+var LOCAL_KEY = "gm_roadmap_v1";
+var reporterKey = "gm_qa_reporter_name";
+var SYNC_MS = 5 * 60 * 1000;
+
+var PRI = ["P0","P1","P2","P3"];
+var STATUS = [
+  {id:"idea", label:"Idea"},
+  {id:"planned", label:"Planificada"},
+  {id:"building", label:"En construcción"},
+  {id:"shipped", label:"Lanzada"},
+  {id:"parked", label:"Aparcada"}
+];
+var AUDIENCE = [
+  {id:"coach", label:"Entrenador"},
+  {id:"player", label:"Jugador"},
+  {id:"both", label:"Ambos"},
+  {id:"platform", label:"Plataforma / admin"}
+];
+var HORIZON = [
+  {id:"now", label:"Ahora (0–3 meses)"},
+  {id:"next", label:"Siguiente (3–9 meses)"},
+  {id:"later", label:"Después (9–18 meses)"},
+  {id:"vision", label:"Visión (18m+)"}
+];
+var MODULES = ["video","crm","pagos","agenda","chat","marketplace","ia","mobile","ops","otro"];
+var REF_KINDS = [
+  {id:"web", label:"Web"},
+  {id:"app", label:"App"},
+  {id:"instagram", label:"Instagram"},
+  {id:"tiktok", label:"TikTok"},
+  {id:"youtube", label:"YouTube"},
+  {id:"other", label:"Otro"}
+];
+
+var SEED = [
+  {
+    id:"rm_video_ai_tags",
+    title:"Marcas automáticas en videoanálisis (IA asistida)",
+    description:"El entrenador recibe sugerencias de momentos clave (golpe, error, punto de decisión) sobre el vídeo del jugador para acelerar el feedback, siempre editables antes de enviar.",
+    priority:"P1", status:"idea", audience:"coach", module:"video", value:5, effort:4, horizon:"next",
+    refs:[
+      {kind:"app", label:"Hudl Sportscode", url:"https://www.hudl.com/products/sportscode"},
+      {kind:"web", label:"Dartfish", url:"https://www.dartfish.com/"}
+    ],
+    ai:{
+      difficulty:"alta",
+      summary:"Alto valor para el coach, pero el MVP debe ser asistencia, no juicio automático del nivel del jugador.",
+      approach:"1) Subida y transcodificación ya previstas. 2) Pipeline offline/async que detecta cortes candidatos (cambio de escena, audio de golpe, pose básica). 3) UI de revisión: aceptar/descartar marcas. 4) Guardar solo marcas aprobadas en el análisis.",
+      risks:"Falsos positivos que generen desconfianza; coste de cómputo; privacidad del vídeo; expectativas de ‘IA que entrena sola’.",
+      mvp:"Solo sugerir 5–10 marcas por vídeo con etiqueta genérica (‘revisar este momento’), sin puntuación automática.",
+      tips:"Empezad con reglas + ML ligero; medid tiempo ahorrado al coach en 10 análisis reales antes de ampliar modelos."
+    },
+    notes:"Encaja tras estabilizar el flujo manual de marcas temporales.",
+    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  },
+  {
+    id:"rm_coach_pack_builder",
+    title:"Constructor visual de packs (clases + videoanálisis)",
+    description:"El entrenador arma packs con unidades, vigencia y precio en una sola pantalla, con vista previa de lo que verá el jugador en checkout.",
+    priority:"P0", status:"planned", audience:"coach", module:"pagos", value:5, effort:3, horizon:"now",
+    refs:[
+      {kind:"web", label:"Teachable bundles", url:"https://teachable.com/"},
+      {kind:"app", label:"Mindbody packages", url:"https://www.mindbodyonline.com/"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"Prioritario comercial: reduce fricción del coach y errores de pricing.",
+      approach:"Modelo de líneas (tipo + cantidad + opcional vigencia). Validar consumo en CRM. Checkout ya desglosa comisión Gimadd.",
+      risks:"Packs parciales y cancelaciones; cambios de precio a mitad de vigencia; academia vs autónomo en factura.",
+      mvp:"Pack fijo de N clases + M videoanálisis, sin add-ons dinámicos.",
+      tips:"Reutilizad el modelo legal ya decidido de packs totales/parciales; no inventéis un cuarto perfil."
+    },
+    notes:"",
+    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  },
+  {
+    id:"rm_player_streak",
+    title:"Racha de práctica en el diario del jugador",
+    description:"El jugador ve días consecutivos de práctica registrada y un recordatorio suave cuando se rompe la racha, ligado a objetivos del plan.",
+    priority:"P2", status:"idea", audience:"player", module:"crm", value:3, effort:2, horizon:"later",
+    refs:[
+      {kind:"app", label:"Duolingo streaks", url:"https://www.duolingo.com/"},
+      {kind:"instagram", label:"Ejemplos UX fitness", url:"https://www.instagram.com/explore/tags/fitnessapp/"}
+    ],
+    ai:{
+      difficulty:"baja",
+      summary:"Engagement barato si se evita ansiedad/guilt UX.",
+      approach:"Contador local + sync; congelar racha 1 día/semana opcional; no castigar lesiones.",
+      risks:"Presión excesiva; notificaciones spam; jugadores menores.",
+      mvp:"Solo contador visible + 1 push semanal opt-in.",
+      tips:"Permitid ‘pausa por lesión’ sin romper narrativa del progreso."
+    },
+    notes:"",
+    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  },
+  {
+    id:"rm_marketplace_filters",
+    title:"Filtros avanzados en marketplace (idioma, zona, especialidad)",
+    description:"El jugador filtra entrenadores por ubicación, idioma, especialidad y disponibilidad aproximada, con ordenación transparente (sin boost pagado encubierto).",
+    priority:"P1", status:"idea", audience:"player", module:"marketplace", value:4, effort:3, horizon:"next",
+    refs:[
+      {kind:"web", label:"ClassPass discover", url:"https://classpass.com/"},
+      {kind:"app", label:"Superprof", url:"https://www.superprof.es/"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"Clave de adquisición, pero el orden debe ser explicable legalmente/comercialmente.",
+      approach:"Índices en búsqueda; facets; etiqueta clara del criterio de orden; perfil público ya previsto.",
+      risks:"Perfiles incompletos; sesgo geográfico; presión a coaches para ‘completar ficha’.",
+      mvp:"3 filtros (zona, idioma, especialidad) + sort por relevancia simple.",
+      tips:"Documentad el criterio de orden en UI (checklist legal ya lo pide)."
+    },
+    notes:"",
+    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  },
+  {
+    id:"rm_ops_alerts",
+    title:"Panel ops: pagos fallidos y cuotas en riesgo",
+    description:"Vista interna Gimadd con coaches/jugadores en impago, Stripe events fallidos y cola de facturas a reintentar.",
+    priority:"P0", status:"idea", audience:"platform", module:"ops", value:5, effort:3, horizon:"now",
+    refs:[
+      {kind:"web", label:"Stripe Dashboard", url:"https://dashboard.stripe.com/"},
+      {kind:"web", label:"Linear issue triage", url:"https://linear.app/"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"Protege ingresos y soporte; reducir tiempo de reacción a fallos Connect/facturación.",
+      approach:"Tabla de incidencias desde webhooks; estados del cronograma legal de impagos; asignación a soporte.",
+      risks:"Datos sensibles; acceso solo admin; ruido de alertas.",
+      mvp:"Lista de 4 colas: payment_failed, invoice_error, coach_delinquent, player_delinquent.",
+      tips:"Priorizad esto en paralelo al go-live de pagos; sin ops ciego el Connect duele."
+    },
+    notes:"",
+    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  }
+];
+
+var state = {
+  items: [],
+  filterPri: "",
+  filterStatus: "",
+  filterAudience: "",
+  filterHorizon: "",
+  filterSearch: "",
+  sortBy: "priority",
+  openId: null,
+  editing: null,
+  dbMode: "db",
+  syncTimer: null
+};
+
+function uid(){ return "rm_" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function escapeHtml(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
+function labelOf(list, id){ for (var i=0;i<list.length;i++) if (list[i].id===id) return list[i].label; return id||""; }
+function showToast(msg){ var r=document.getElementById("toastRoot"); r.innerHTML='<div class="toast">'+escapeHtml(msg)+'</div>'; setTimeout(function(){ r.innerHTML=""; }, 2400); }
+function showBanner(msg){ document.getElementById("banner").innerHTML = msg ? '<div class="banner">'+escapeHtml(msg)+'</div>' : ""; }
+function setFootnote(){ document.getElementById("footnote").textContent = state.dbMode==="db" ? "Los cambios se guardan automáticamente y los ve todo el equipo." : "Sin conexión compartida: los cambios quedan solo en este navegador."; }
+
+function mantle(path, method, body){
+  var url = path.indexOf("list/")===0 ? "https://mantledb.sh/v2/"+path : MANTLE_BASE+"/"+path;
+  var opts = { method: method||"GET", headers: { "X-Mantle-Key": MANTLE_KEY, "Accept":"application/json" } };
+  if (body !== undefined){ opts.headers["Content-Type"]="application/json"; opts.body=JSON.stringify(body); }
+  return fetch(url, opts).then(function(res){
+    if (!res.ok) return res.text().then(function(t){ var e=new Error(res.status+" "+t); e.status=res.status; e.rateLimited=res.status===429||/rate limit/i.test(t||""); throw e; });
+    if (res.status===204) return null;
+    var ct=res.headers.get("content-type")||"";
+    return ct.indexOf("json")===-1 ? res.text() : res.json();
+  });
+}
+
+function normalizeItem(raw){
+  var it = Object.assign({
+    id: uid(), title:"", description:"", priority:"P2", status:"idea", audience:"both", module:"otro",
+    value:3, effort:3, horizon:"next", refs:[], ai:{difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""},
+    notes:"", author:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()
+  }, raw||{});
+  it.priority = PRI.indexOf(it.priority)>=0 ? it.priority : "P2";
+  it.value = Math.max(1, Math.min(5, +it.value||3));
+  it.effort = Math.max(1, Math.min(5, +it.effort||3));
+  it.refs = Array.isArray(it.refs) ? it.refs.filter(Boolean) : [];
+  it.ai = Object.assign({difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""}, it.ai||{});
+  return it;
+}
+
+function score(it){ return (it.value||0) * 2 - (it.effort||0); }
+
+function sortItems(arr){
+  var copy = arr.slice();
+  var mode = state.sortBy;
+  copy.sort(function(a,b){
+    if (mode==="priority"){
+      var pa=PRI.indexOf(a.priority), pb=PRI.indexOf(b.priority);
+      if (pa!==pb) return pa-pb;
+      return score(b)-score(a);
+    }
+    if (mode==="value") return (b.value||0)-(a.value||0) || PRI.indexOf(a.priority)-PRI.indexOf(b.priority);
+    if (mode==="effort") return (a.effort||0)-(b.effort||0);
+    if (mode==="score") return score(b)-score(a);
+    if (mode==="updated") return String(b.updatedAt||"").localeCompare(String(a.updatedAt||""));
+    return String(a.title||"").localeCompare(String(b.title||""),"es");
+  });
+  return copy;
+}
+
+function filtered(){
+  var q = String(state.filterSearch||"").trim().toLowerCase();
+  return sortItems(state.items.filter(function(it){
+    if (state.filterPri && it.priority!==state.filterPri) return false;
+    if (state.filterStatus && it.status!==state.filterStatus) return false;
+    if (state.filterAudience && it.audience!==state.filterAudience) return false;
+    if (state.filterHorizon && it.horizon!==state.filterHorizon) return false;
+    if (!q) return true;
+    var blob = [it.title, it.description, it.module, it.notes, it.ai&&it.ai.summary].join(" ").toLowerCase();
+    return blob.indexOf(q)>=0;
+  }));
+}
+
+function suggestAI(title, description){
+  var t = (title+" "+description).toLowerCase();
+  var difficulty = "media", effortHint = 3;
+  if (/ia|ai|ml|modelo|visión|vision|reconoc/.test(t)) { difficulty="alta"; effortHint=5; }
+  else if (/pago|stripe|factura|connect|marketplace/.test(t)) { difficulty="alta"; effortHint=4; }
+  else if (/notific|push|email|filtro|ui|diario|racha|pack/.test(t)) { difficulty="media"; effortHint=3; }
+  else if (/texto|copy|landing|export/.test(t)) { difficulty="baja"; effortHint=2; }
+  return {
+    difficulty: difficulty,
+    summary: "Estimación automática a partir del enunciado. Revisadla con producto y desarrollo antes de planificar sprint.",
+    approach: "1) Definid el resultado visible para entrenador/jugador. 2) Acotad un MVP de una sola pantalla o flujo. 3) Listad datos y permisos (RGPD/roles). 4) Enlazad con pagos/legal si toca dinero. 5) Criterio de hecho medible.",
+    risks: (/pago|stripe|factura/.test(t) ? "Impacto fiscal/pagos y soporte. " : "") + (/ia|ai|vídeo|video/.test(t) ? "Coste, latencia y expectativas de precisión. " : "") + "Alcance creep; dependencia de datos incompletos del MVP.",
+    mvp: "Versión mínima usable en 1–2 sprints: un flujo feliz, sin automatizaciones avanzadas ni edge cases raros.",
+    tips: "Escribid 3 criterios de aceptación comprobables. Si hay referencia externa, capturad 2 pantallas de lo que queréis copiar (no toda la app). Effort sugerido ~"+effortHint+"/5."
+  };
+}
+
+function persistLocal(){ try { localStorage.setItem(LOCAL_KEY, JSON.stringify({v:1, items: state.items})); } catch(e){} }
+function pushRemote(){
+  var payload = { v:1, updatedAt: new Date().toISOString(), items: state.items };
+  return mantle(ROADMAP_PATH, "POST", payload).then(function(){ state.dbMode="db"; setFootnote(); showBanner(""); }).catch(function(err){
+    if (err && err.rateLimited) showBanner("El almacén compartido está saturado. Reintentando más tarde…");
+    else showBanner("No se pudo sincronizar. Trabajando en este navegador.");
+    state.dbMode = state.items.length ? state.dbMode : "local";
+    setFootnote();
+  });
+}
+function scheduleSync(){ clearTimeout(state.syncTimer); state.syncTimer=setTimeout(function(){ pullRemote(true); }, SYNC_MS); }
+function pullRemote(quiet){
+  return mantle(ROADMAP_PATH, "GET").then(function(data){
+    var items = (data && Array.isArray(data.items)) ? data.items.map(normalizeItem) : [];
+    if (!items.length && !quiet){
+      items = SEED.map(normalizeItem);
+      state.items = items; persistLocal();
+      return pushRemote();
+    }
+    state.items = items; state.dbMode="db"; persistLocal(); showBanner(""); setFootnote(); render(); scheduleSync();
+  }).catch(function(){
+    try {
+      var local = JSON.parse(localStorage.getItem(LOCAL_KEY)||"null");
+      if (local && Array.isArray(local.items) && local.items.length) state.items = local.items.map(normalizeItem);
+      else state.items = SEED.map(normalizeItem);
+    } catch(e){ state.items = SEED.map(normalizeItem); }
+    state.dbMode="local"; showBanner("No se pudo sincronizar. Trabajando en este navegador."); setFootnote(); render(); scheduleSync();
+  });
+}
+
+function saveAll(items){
+  state.items = items.map(normalizeItem);
+  persistLocal();
+  render();
+  return pushRemote().then(function(){ showToast("Guardado"); });
+}
+
+function upsertItem(item){
+  item = normalizeItem(item);
+  item.updatedAt = new Date().toISOString();
+  var idx = state.items.findIndex(function(x){ return x.id===item.id; });
+  var next = state.items.slice();
+  if (idx>=0) next[idx]=item; else next.unshift(item);
+  return saveAll(next);
+}
+
+function removeItem(id){
+  return saveAll(state.items.filter(function(x){ return x.id!==id; }));
+}
+
+function fillSelect(el, options, allLabel){
+  el.innerHTML = '<option value="">'+escapeHtml(allLabel)+'</option>' + options.map(function(o){
+    var id=o.id||o, label=o.label||o;
+    return '<option value="'+escapeHtml(id)+'">'+escapeHtml(label)+'</option>';
+  }).join("");
+}
+
+function renderStats(){
+  var items=state.items;
+  var open = items.filter(function(i){ return i.status!=="shipped" && i.status!=="parked"; }).length;
+  var p0 = items.filter(function(i){ return i.priority==="P0" && i.status!=="shipped"; }).length;
+  var building = items.filter(function(i){ return i.status==="building"; }).length;
+  var shipped = items.filter(function(i){ return i.status==="shipped"; }).length;
+  document.getElementById("stats").innerHTML =
+    '<div class="stat"><b>'+items.length+'</b><span>Total ideas</span></div>'+
+    '<div class="stat"><b>'+open+'</b><span>Abiertas</span></div>'+
+    '<div class="stat"><b>'+p0+'</b><span>P0 pendientes</span></div>'+
+    '<div class="stat"><b>'+building+' / '+shipped+'</b><span>En curso / lanzadas</span></div>';
+}
+
+function refsHtml(refs){
+  if (!refs || !refs.length) return '<p class="help">Sin referencias todavía.</p>';
+  return '<div class="refs">'+refs.map(function(r){
+    var url = String(r.url||"");
+    var safe = /^https?:\/\//i.test(url) ? url : "";
+    return '<div style="font-size:13px">'+
+      '<span class="chip">'+escapeHtml(labelOf(REF_KINDS,r.kind||"other"))+'</span> '+
+      (safe ? '<a href="'+escapeHtml(safe)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(r.label||safe)+'</a>' : escapeHtml(r.label||"(sin url)"))+
+      '</div>';
+  }).join("")+'</div>';
+}
+
+function aiHtml(ai){
+  ai = ai||{};
+  return '<div class="ai-box"><h4>✦ Guía IA · dificultad '+escapeHtml(ai.difficulty||"media")+'</h4>'+
+    (ai.summary?'<p style="margin:0 0 8px;font-size:13px;line-height:1.45"><strong>Resumen:</strong> '+escapeHtml(ai.summary)+'</p>':'')+
+    (ai.approach?'<p style="margin:0 0 8px;font-size:13px;line-height:1.45"><strong>Enfoque:</strong> '+escapeHtml(ai.approach)+'</p>':'')+
+    (ai.mvp?'<p style="margin:0 0 8px;font-size:13px;line-height:1.45"><strong>MVP sugerido:</strong> '+escapeHtml(ai.mvp)+'</p>':'')+
+    (ai.risks?'<p style="margin:0 0 8px;font-size:13px;line-height:1.45"><strong>Riesgos:</strong> '+escapeHtml(ai.risks)+'</p>':'')+
+    (ai.tips?'<p style="margin:0;font-size:13px;line-height:1.45"><strong>Consejos:</strong> '+escapeHtml(ai.tips)+'</p>':'')+
+    '</div>';
+}
+
+function cardHtml(it){
+  var open = state.openId===it.id ? " open" : "";
+  return '<article class="card'+open+'" data-id="'+escapeHtml(it.id)+'">'+
+    '<div class="card-head" data-toggle="'+escapeHtml(it.id)+'">'+
+      '<div class="pri pri-'+escapeHtml(it.priority)+'">'+escapeHtml(it.priority)+'</div>'+
+      '<div class="card-main">'+
+        '<h3>'+escapeHtml(it.title||"(sin título)")+'</h3>'+
+        '<div class="desc">'+escapeHtml(it.description||"")+'</div>'+
+        '<div class="meta">'+
+          '<span class="chip">'+escapeHtml(labelOf(STATUS,it.status))+'</span>'+
+          '<span class="chip">'+escapeHtml(labelOf(AUDIENCE,it.audience))+'</span>'+
+          '<span class="chip">'+escapeHtml(labelOf(HORIZON,it.horizon))+'</span>'+
+          '<span class="chip">'+escapeHtml(it.module||"otro")+'</span>'+
+          (it.ai && (it.ai.summary||it.ai.approach) ? '<span class="chip chip-ai">IA</span>' : '')+
+          ((it.refs&&it.refs.length)?'<span class="chip">'+it.refs.length+' refs</span>':'')+
+        '</div>'+
+      '</div>'+
+      '<div class="score">V'+it.value+' · E'+it.effort+' · S'+score(it)+'</div>'+
+    '</div>'+
+    '<div class="card-body">'+
+      '<div class="grid">'+
+        '<div class="field"><label>Descripción</label><div style="font-size:14px;line-height:1.5">'+escapeHtml(it.description||"")+'</div></div>'+
+        '<div class="field"><label>Notas de equipo</label><div style="font-size:14px;line-height:1.5">'+(it.notes?escapeHtml(it.notes):'<span style="color:var(--faint)">Sin notas</span>')+'</div></div>'+
+      '</div>'+
+      '<div class="field"><label>Referencias para inspirarnos</label>'+refsHtml(it.refs)+'</div>'+
+      aiHtml(it.ai)+
+      '<div class="actions">'+
+        '<button class="btn" type="button" data-edit="'+escapeHtml(it.id)+'">Editar</button>'+
+        '<button class="btn btn-danger" type="button" data-del="'+escapeHtml(it.id)+'">Eliminar</button>'+
+      '</div>'+
+      '<div style="margin-top:10px;font-size:11.5px;color:var(--faint)">'+escapeHtml(it.author||"")+' · actualizado '+(it.updatedAt?new Date(it.updatedAt).toLocaleString("es-ES"):"")+'</div>'+
+    '</div>'+
+  '</article>';
+}
+
+function renderList(){
+  var rows = filtered();
+  var root = document.getElementById("list");
+  if (!rows.length){ root.innerHTML = '<div class="empty">No hay funcionalidades con este filtro. Crea la primera con “+ Nueva funcionalidad”.</div>'; return; }
+  root.innerHTML = rows.map(cardHtml).join("");
+}
+
+function render(){ renderStats(); renderList(); }
+
+function refEditorHtml(refs){
+  refs = refs && refs.length ? refs : [{kind:"web",label:"",url:""}];
+  return '<div id="refEditor" class="refs">'+refs.map(function(r,i){
+    return '<div class="ref-row" data-ref="'+i+'">'+
+      '<select data-rk="kind">'+REF_KINDS.map(function(k){ return '<option value="'+k.id+'"'+(r.kind===k.id?' selected':'')+'>'+k.label+'</option>'; }).join("")+'</select>'+
+      '<input data-rk="label" type="text" placeholder="Nombre" value="'+escapeHtml(r.label||"")+'">'+
+      '<input data-rk="url" type="url" placeholder="https://…" value="'+escapeHtml(r.url||"")+'">'+
+      '<button class="btn" type="button" data-ref-del="'+i+'">✕</button>'+
+    '</div>';
+  }).join("")+'</div><button class="btn" type="button" id="addRef" style="margin-top:8px">+ Añadir enlace</button>';
+}
+
+function readRefsFromEditor(){
+  return Array.prototype.map.call(document.querySelectorAll("#refEditor .ref-row"), function(row){
+    return {
+      kind: row.querySelector('[data-rk="kind"]').value,
+      label: row.querySelector('[data-rk="label"]').value.trim(),
+      url: row.querySelector('[data-rk="url"]').value.trim()
+    };
+  }).filter(function(r){ return r.label || r.url; });
+}
+
+function openEditor(item){
+  state.editing = item ? normalizeItem(item) : normalizeItem({
+    author: (document.getElementById("reporterInput").value||"").trim() || (session && session.label) || "",
+    createdAt: new Date().toISOString()
+  });
+  var it = state.editing;
+  document.getElementById("modalRoot").innerHTML =
+    '<div class="overlay" id="editOverlay"><div class="modal" role="dialog" aria-modal="true">'+
+      '<div class="modal-head"><h2>'+(item?"Editar funcionalidad":"Nueva funcionalidad")+'</h2><button class="close-x" type="button" id="closeEdit">✕</button></div>'+
+      '<div class="modal-body">'+
+        '<div class="grid">'+
+          '<div class="field full"><label>Título</label><input id="fTitle" type="text" maxlength="140" value="'+escapeHtml(it.title)+'"></div>'+
+          '<div class="field full"><label>Descripción</label><textarea id="fDesc">'+escapeHtml(it.description)+'</textarea></div>'+
+          '<div class="field"><label>Prioridad</label><select id="fPri">'+PRI.map(function(p){return '<option'+(it.priority===p?' selected':'')+'>'+p+'</option>';}).join("")+'</select></div>'+
+          '<div class="field"><label>Estado</label><select id="fStatus">'+STATUS.map(function(s){return '<option value="'+s.id+'"'+(it.status===s.id?' selected':'')+'>'+s.label+'</option>';}).join("")+'</select></div>'+
+          '<div class="field"><label>Audiencia</label><select id="fAud">'+AUDIENCE.map(function(s){return '<option value="'+s.id+'"'+(it.audience===s.id?' selected':'')+'>'+s.label+'</option>';}).join("")+'</select></div>'+
+          '<div class="field"><label>Horizonte</label><select id="fHor">'+HORIZON.map(function(s){return '<option value="'+s.id+'"'+(it.horizon===s.id?' selected':'')+'>'+s.label+'</option>';}).join("")+'</select></div>'+
+          '<div class="field"><label>Módulo</label><select id="fMod">'+MODULES.map(function(m){return '<option'+(it.module===m?' selected':'')+'>'+m+'</option>';}).join("")+'</select></div>'+
+          '<div class="field"><label>Valor negocio (1–5)</label><input id="fVal" type="number" min="1" max="5" value="'+it.value+'"></div>'+
+          '<div class="field"><label>Esfuerzo (1–5)</label><input id="fEff" type="number" min="1" max="5" value="'+it.effort+'"></div>'+
+          '<div class="field full"><label>Referencias (web / app / RRSS)</label>'+refEditorHtml(it.refs)+'</div>'+
+          '<div class="field full"><label>Notas de equipo</label><textarea id="fNotes">'+escapeHtml(it.notes||"")+'</textarea></div>'+
+        '</div>'+
+        '<div class="ai-box">'+
+          '<h4>✦ Bloque IA</h4>'+
+          '<div class="grid">'+
+            '<div class="field"><label>Dificultad</label><select id="fDiff">'+["baja","media","alta","muy_alta"].map(function(d){return '<option value="'+d+'"'+(it.ai.difficulty===d?' selected':'')+'>'+d.replace("_"," ")+'</option>';}).join("")+'</select></div>'+
+            '<div class="field" style="justify-content:flex-end"><label>&nbsp;</label><button class="btn btn-ai" type="button" id="btnSuggestAI">Generar / refrescar sugerencia IA</button></div>'+
+            '<div class="field full"><label>Resumen</label><textarea id="fAiSum">'+escapeHtml(it.ai.summary||"")+'</textarea></div>'+
+            '<div class="field full"><label>Enfoque de puesta en marcha</label><textarea id="fAiApp">'+escapeHtml(it.ai.approach||"")+'</textarea></div>'+
+            '<div class="field full"><label>MVP sugerido</label><textarea id="fAiMvp">'+escapeHtml(it.ai.mvp||"")+'</textarea></div>'+
+            '<div class="field full"><label>Riesgos</label><textarea id="fAiRisk">'+escapeHtml(it.ai.risks||"")+'</textarea></div>'+
+            '<div class="field full"><label>Consejos</label><textarea id="fAiTips">'+escapeHtml(it.ai.tips||"")+'</textarea></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="modal-foot"><button class="btn" type="button" id="cancelEdit">Cancelar</button><button class="btn btn-primary" type="button" id="saveEdit">Guardar</button></div>'+
+    '</div></div>';
+}
+
+function closeEditor(){ state.editing=null; document.getElementById("modalRoot").innerHTML=""; }
+
+function collectEditor(){
+  var it = normalizeItem(state.editing||{});
+  it.title = document.getElementById("fTitle").value.trim();
+  it.description = document.getElementById("fDesc").value.trim();
+  it.priority = document.getElementById("fPri").value;
+  it.status = document.getElementById("fStatus").value;
+  it.audience = document.getElementById("fAud").value;
+  it.horizon = document.getElementById("fHor").value;
+  it.module = document.getElementById("fMod").value;
+  it.value = +document.getElementById("fVal").value||3;
+  it.effort = +document.getElementById("fEff").value||3;
+  it.notes = document.getElementById("fNotes").value.trim();
+  it.refs = readRefsFromEditor();
+  it.ai = {
+    difficulty: document.getElementById("fDiff").value,
+    summary: document.getElementById("fAiSum").value.trim(),
+    approach: document.getElementById("fAiApp").value.trim(),
+    mvp: document.getElementById("fAiMvp").value.trim(),
+    risks: document.getElementById("fAiRisk").value.trim(),
+    tips: document.getElementById("fAiTips").value.trim()
+  };
+  it.author = (document.getElementById("reporterInput").value||"").trim() || it.author || "";
+  return it;
+}
+
+function applyAISuggestion(){
+  var title = document.getElementById("fTitle").value.trim();
+  var desc = document.getElementById("fDesc").value.trim();
+  var ai = suggestAI(title, desc);
+  document.getElementById("fDiff").value = ai.difficulty;
+  document.getElementById("fAiSum").value = ai.summary;
+  document.getElementById("fAiApp").value = ai.approach;
+  document.getElementById("fAiMvp").value = ai.mvp;
+  document.getElementById("fAiRisk").value = ai.risks;
+  document.getElementById("fAiTips").value = ai.tips;
+  showToast("Sugerencia IA aplicada — revisadla");
+}
+
+function wireFilters(){
+  fillSelect(document.getElementById("filterPri"), PRI.map(function(p){return {id:p,label:p};}), "Todas las prioridades");
+  fillSelect(document.getElementById("filterStatus"), STATUS, "Todos los estados");
+  fillSelect(document.getElementById("filterAudience"), AUDIENCE, "Toda audiencia");
+  fillSelect(document.getElementById("filterHorizon"), HORIZON, "Todo horizonte");
+  var sort = document.getElementById("sortBy");
+  sort.innerHTML = [
+    ["priority","Prioridad (P0→P3)"],
+    ["score","Score valor−esfuerzo"],
+    ["value","Mayor valor"],
+    ["effort","Menor esfuerzo"],
+    ["updated","Recientes"],
+    ["title","Título A→Z"]
+  ].map(function(x){ return '<option value="'+x[0]+'">'+x[1]+'</option>'; }).join("");
+}
+
+document.getElementById("filterPri").addEventListener("change", function(e){ state.filterPri=e.target.value; renderList(); });
+document.getElementById("filterStatus").addEventListener("change", function(e){ state.filterStatus=e.target.value; renderList(); });
+document.getElementById("filterAudience").addEventListener("change", function(e){ state.filterAudience=e.target.value; renderList(); });
+document.getElementById("filterHorizon").addEventListener("change", function(e){ state.filterHorizon=e.target.value; renderList(); });
+document.getElementById("filterSearch").addEventListener("input", function(e){ state.filterSearch=e.target.value; renderList(); });
+document.getElementById("sortBy").addEventListener("change", function(e){ state.sortBy=e.target.value; renderList(); });
+document.getElementById("btnCollapse").addEventListener("click", function(){ state.openId=null; renderList(); });
+document.getElementById("btnNew").addEventListener("click", function(){ openEditor(null); });
+document.getElementById("btnExport").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(), items:state.items}, null, 2)], {type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="gimadd-roadmap.json"; a.click();
+});
+document.getElementById("reporterInput").addEventListener("input", function(e){ try{ localStorage.setItem(reporterKey, e.target.value); }catch(err){} });
+
+document.getElementById("list").addEventListener("click", function(e){
+  var t = e.target.closest("[data-toggle],[data-edit],[data-del]");
+  if (!t) return;
+  if (t.hasAttribute("data-toggle")){
+    var id=t.getAttribute("data-toggle");
+    state.openId = state.openId===id ? null : id;
+    renderList();
+    return;
+  }
+  if (t.hasAttribute("data-edit")){
+    var it = state.items.filter(function(x){ return x.id===t.getAttribute("data-edit"); })[0];
+    if (it) openEditor(it);
+    return;
+  }
+  if (t.hasAttribute("data-del")){
+    if (confirm("¿Eliminar esta funcionalidad del roadmap?")) removeItem(t.getAttribute("data-del"));
+  }
+});
+
+document.getElementById("modalRoot").addEventListener("click", function(e){
+  if (e.target.id==="editOverlay" || e.target.id==="closeEdit" || e.target.id==="cancelEdit"){ closeEditor(); return; }
+  if (e.target.id==="addRef"){
+    var refs = readRefsFromEditor(); refs.push({kind:"web",label:"",url:""});
+    document.getElementById("refEditor").parentNode.innerHTML = '<label>Referencias (web / app / RRSS)</label>'+refEditorHtml(refs);
+    return;
+  }
+  var del = e.target.closest("[data-ref-del]");
+  if (del){
+    var refs2 = readRefsFromEditor();
+    refs2.splice(+del.getAttribute("data-ref-del"),1);
+    document.getElementById("refEditor").parentNode.innerHTML = '<label>Referencias (web / app / RRSS)</label>'+refEditorHtml(refs2);
+    return;
+  }
+  if (e.target.id==="btnSuggestAI"){ applyAISuggestion(); return; }
+  if (e.target.id==="saveEdit"){
+    var item = collectEditor();
+    if (!item.title){ showToast("Pon un título"); return; }
+    if (!item.ai.summary && !item.ai.approach){
+      item.ai = Object.assign(item.ai, suggestAI(item.title, item.description));
+    }
+    upsertItem(item).then(closeEditor);
+  }
+});
+
+wireFilters();
+try {
+  var rep = localStorage.getItem(reporterKey) || (session && session.label) || "";
+  document.getElementById("reporterInput").value = rep;
+} catch(e){}
+setFootnote();
+pullRemote(false);
+})();
+});
+</script>
+</body>
+</html>
