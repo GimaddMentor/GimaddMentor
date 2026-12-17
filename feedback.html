@@ -6,6 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
+<script>document.documentElement.classList.add("gm-locked");</script>
+<script src="gate.js"></script>
 <title>Feedback · Gimadd Mentor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -287,6 +289,7 @@
 </div>
 
 <script>
+window.GimaddGate.then(function(session){
 (function(){
   "use strict";
 
@@ -2644,9 +2647,20 @@
     return !!(root && !root.hidden);
   }
 
+  try {
+    if (session && session.label) {
+      var rep = document.getElementById("reporterInput");
+      if (rep && !String(rep.value || "").trim()) {
+        rep.value = session.label;
+        localStorage.setItem(reporterKey, session.label);
+      }
+    }
+  } catch (e) {}
+
   init();
   render();
 })();
+});
 </script>
 </body>
 </html>

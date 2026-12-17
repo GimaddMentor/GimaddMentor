@@ -6,6 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
+<script>document.documentElement.classList.add("gm-locked");</script>
+<script src="gate.js"></script>
 <title>Checklist legal MVP · Gimadd Mentor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -243,6 +245,7 @@
 </div>
 <div id="toastRoot"></div>
 <script>
+window.GimaddGate.then(function(session){
 (function(){
   "use strict";
   var MANTLE_NS = "gimadd-mentor-qa-20261023";
@@ -759,11 +762,18 @@
 
   state.lang = localStorage.getItem(langKey) === "ru" ? "ru" : "es";
   state.reporter = localStorage.getItem(reporterKey) || "";
+  try {
+    if (session && session.label && !String(state.reporter || "").trim()) {
+      state.reporter = session.label;
+      localStorage.setItem(reporterKey, session.label);
+    }
+  } catch (e) {}
   document.getElementById("reporterInput").value = state.reporter;
   loadLocal();
   render();
   pullRemote(false).then(scheduleSync);
 })();
+});
 </script>
 </body>
 </html>
