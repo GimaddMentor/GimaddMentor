@@ -155,8 +155,9 @@ button,input,select,textarea{font:inherit} [hidden]{display:none!important}
 window.GimaddGate.then(function(session){
 (function(){
 "use strict";
-var MANTLE_NS = "gimadd-mentor-qa-20261023";
-var MANTLE_KEY = "b84b1187f396c12e5857a242314a1364481528e4a786afd34dd931c27aa67828";
+/* Namespace propio: el de QA está al límite de 1 MB por las capturas. */
+var MANTLE_NS = "gimadd-mentor-roadmap-20261221";
+var MANTLE_KEY = "6ff101bf95e7e726bb3e0fcd2ed34540d9ccb38b591bdba90853c25aa5668440";
 var MANTLE_BASE = "https://mantledb.sh/v2/" + MANTLE_NS;
 var ROADMAP_PATH = "roadmap";
 var LOCAL_KEY = "gm_roadmap_v1";
@@ -293,6 +294,28 @@ var SEED = [
     },
     notes:"",
     author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+  },
+  {
+    id:"rm_match_record_analyze",
+    title:"Grabar y analizar un partido con el móvil (tipo LaPared)",
+    description:"El jugador coloca el móvil junto a la pista, graba el partido y recibe vídeo completo, clips de puntos, highlights automáticos, estadísticas (golpes, movimiento, mapa de calor) e insights de juego. El entrenador puede usar ese informe como punto de partida del videoanálisis y del plan de mejora, sin sustituir el criterio del coach.",
+    priority:"P1", status:"idea", audience:"both", module:"video", value:5, effort:5, horizon:"later",
+    refs:[
+      {kind:"instagram", label:"LaPared · Instagram", url:"https://www.instagram.com/lapared.app/"},
+      {kind:"web", label:"LaPared · producto", url:"https://lapared.app/"},
+      {kind:"web", label:"LaPared · demo de informe", url:"https://lapared.app/demo?lang=en"},
+      {kind:"app", label:"La Pared App · App Store", url:"https://apps.apple.com/sl/app/la-pared/id6814951000"}
+    ],
+    ai:{
+      difficulty:"muy_alta",
+      summary:"Alto valor para jugador, coach y diferenciación frente a apps de grabación. LaPared ya resuelve grabación + análisis automático de partido; Gimadd debería copiar el resultado útil (informe + clips) y conectarlo al seguimiento del entrenador, no clonar todo el computer vision de golpe.",
+      approach:"1) Definir el flujo mínimo: grabar o subir partido, obtener rallies/highlights y un informe legible. 2) Empezar por detección de puntos y cortes, sin velocidad de bola ni tracking fino. 3) Entregar el vídeo y los clips al entrenador vinculado para marcar y comentar. 4) Dejar claro en UI que los insights complementan el coaching. 5) Consentimiento de los 4 jugadores y reglas de vídeo (10 GB, 12 meses) desde el día uno.",
+      risks:"Coste y latencia de procesamiento; precisión en pista real (4 jugadores, bola rápida, cristal); privacidad e imagen de terceros; expectativas de estadísticas tipo km/h; solaparse con el videoanálisis de pago del entrenador.",
+      mvp:"Subir o grabar un partido, cortar rallies automáticamente y generar 5–10 highlights. Sin heatmap ni km/h. El coach recibe el partido y los clips para analizarlos a mano.",
+      tips:"Probad primero con 5 partidos reales y 2 coaches: ¿ahorra tiempo al análisis y el jugador vuelve a abrir el informe? Si no, no invirtáis en visión por computador avanzada. LaPared posiciona el análisis como complemento del coach; esa misma frontera encaja con Gimadd Mentor."
+    },
+    notes:"Referencia pedida por Miguel (21 dic 2026): https://www.instagram.com/lapared.app/ — modelo de club (móvil + soporte, sin cámaras fijas) y informe de partido con highlights y stats.",
+    author:"Miguel Ángel", createdAt:"2026-12-21T14:31:00.000Z", updatedAt:"2026-12-21T14:31:00.000Z"
   }
 ];
 
