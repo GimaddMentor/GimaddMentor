@@ -4,153 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockups hábito · Gimadd Mentor</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#dbe4ee;font-family:"DM Sans",system-ui,sans-serif;color:#0f172a}
-  .stage{display:flex;gap:28px;padding:28px;align-items:flex-start}
-  .phone{width:390px;height:844px;background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.18);position:relative;flex:none}
-  .status{height:28px;display:flex;justify-content:space-between;padding:8px 22px 0;font-size:12px;font-weight:700}
-  .head{background:linear-gradient(180deg,#f2ec1f 0%,#fffbeb 55%,#fff 100%);padding:8px 18px 16px}
-  .head small{color:#64748b;font-weight:600}
-  .head h1{margin:2px 0 0;font-size:26px;letter-spacing:-.03em}
-  .pad{padding:0 16px 18px}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-  .stat{border-radius:18px;padding:12px;color:#fff;min-height:118px}
-  .stat.practice{background:linear-gradient(160deg,#0369a1,#0c4a6e)}
-  .stat.wins{background:linear-gradient(160deg,#ea580c,#9a3412)}
-  .stat b{display:block;font-size:34px;line-height:1;margin:6px 0 2px}
-  .stat span,.stat em{font-size:12px;font-style:normal;opacity:.92}
-  .weeks{display:flex;gap:6px;margin-top:12px}
-  .weeks i{width:28px;height:28px;border-radius:9px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:10px;font-style:normal;font-weight:700;color:#64748b}
-  .weeks i.on{background:#f2ec1f;color:#121212}
-  .card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px 14px;margin-top:10px}
-  .card h2{margin:0 0 4px;font-size:15px}
-  .card p{margin:0;font-size:13px;color:#475569;line-height:1.4}
-  .bar{height:8px;background:#e2e8f0;border-radius:99px;margin-top:8px;overflow:hidden}
+  body{margin:0;background:#e8eef4;font-family:"DM Sans",system-ui,sans-serif;color:#1f2933}
+  .stage{display:flex;flex-direction:column;gap:28px;padding:24px}
+  .app{width:1280px;height:840px;background:#fff;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 16px 40px rgba(15,23,42,.12)}
+  .top{height:118px;background:linear-gradient(180deg,#f4ee3a 0%,#f7f38a 58%,#ffffff 100%);position:relative}
+  .top:after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:36px;background:#fff;border-radius:50% 50% 0 0 / 100% 100% 0 0}
+  .hello{position:absolute;right:36px;top:28px;display:flex;align-items:center;gap:10px;z-index:2}
+  .hello .av{width:42px;height:42px;border-radius:50%;background:#d6d3c8 url("app/sidebar-card.png") 38% 18% / 220% no-repeat;border:2px solid #fff}
+  .hello small{display:block;color:#4b5563;font-size:13px}
+  .hello b{font-size:16px}
+  .side{position:absolute;left:22px;top:36px;width:250px;bottom:18px;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:78px 16px 12px;z-index:3}
+  .logo-clip{position:absolute;left:76px;top:-8px;width:98px;height:62px;overflow:hidden}
+  .logo{width:98px;height:132px;object-fit:cover;object-position:center 20%;display:block}
+  .nav a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;color:#3f4a3c;text-decoration:none;font-size:14px;font-weight:600;margin-bottom:2px}
+  .nav a.on{background:#2b2f33;color:#fff}
+  .nav .ico{width:18px;text-align:center;opacity:.85}
+  .badge{margin-left:auto;background:#f2ec1f;color:#1f2933;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+  .nav a.on .badge{background:#f2ec1f;color:#1f2933}
+  .promo{margin-top:8px;border-radius:22px;overflow:hidden;background:#f2ec1f;height:148px}
+  .promo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .main{position:absolute;left:292px;right:28px;top:132px;bottom:24px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .tile{border-radius:18px;padding:14px 14px 12px;min-height:78px;position:relative}
+  .tile b{display:block;font-size:15px}
+  .tile.y{background:#f2ec1f}
+  .tile.k{background:#2b2f33;color:#fff}
+  .tile.g{background:#ececec;color:#6b7280}
+  .tile span{position:absolute;right:12px;bottom:10px;opacity:.55;font-size:22px}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+  .card{background:#fff;border:1px solid #eef1f4;border-radius:22px;padding:16px 18px;box-shadow:0 8px 20px rgba(15,23,42,.04)}
+  .card h2{margin:0 0 6px;font-size:22px}
+  .muted{color:#6b7280;font-size:13px;line-height:1.4;margin:0}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .streak{border-radius:18px;padding:12px 14px;color:#fff}
+  .streak.p{background:#2b2f33}
+  .streak.w{background:#f2ec1f;color:#1f2933}
+  .streak small{font-weight:700}
+  .streak b{display:block;font-size:36px;line-height:1;margin:4px 0}
+  .weeks{display:flex;gap:6px;margin-top:10px}
+  .weeks i{width:28px;height:28px;border-radius:9px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:10px;font-style:normal;font-weight:800;color:#6b7280}
+  .weeks i.on{background:#f2ec1f;color:#1f2933}
+  .bar{height:8px;background:#eef1f4;border-radius:99px;margin-top:8px;overflow:hidden}
   .bar i{display:block;height:100%;background:#f2ec1f}
-  .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-  .link{font-size:13px;font-weight:700;color:#0369a1}
-  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
-  .medal{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 6px 8px;text-align:center}
-  .medal .ico{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-  .gold{background:radial-gradient(circle at 35% 30%,#fff7c2,#f2ec1f 55%,#ca8a04);color:#121212;box-shadow:0 4px 0 #ca8a04}
-  .silver{background:radial-gradient(circle at 35% 30%,#fff,#cbd5e1 60%,#64748b);color:#0f172a}
-  .bronze{background:radial-gradient(circle at 35% 30%,#ffedd5,#fb923c 60%,#9a3412);color:#fff}
-  .lock{background:#f1f5f9;color:#94a3b8;border:1px dashed #cbd5e1}
-  .medal b{display:block;font-size:11px;line-height:1.25}
-  .medal span{font-size:10px;color:#64748b}
-  .tabs{display:flex;gap:6px;margin:8px 0}
-  .tabs span{font-size:11px;font-weight:700;padding:6px 8px;border-radius:999px;background:#f1f5f9;color:#475569}
-  .tabs span.on{background:#0f172a;color:#fff}
-  .celebrate{height:100%;background:#0c4a6e;color:#fff;text-align:center;padding:0 22px 24px}
-  .celebrate .burst{background:radial-gradient(circle at 50% 40%,#fff7c2,#f2ec1f 62%,#0c4a6e 63%);padding:54px 0 8px;margin:0 -22px 8px}
-  .celebrate .big{width:132px;height:132px;margin:8px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffde7,#f2ec1f 50%,#ca8a04);color:#121212;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;box-shadow:0 10px 0 #854d0e}
-  .celebrate h1{margin:14px 0 8px;font-size:28px;color:#fff}
-  .celebrate p{margin:0 auto;max-width:300px;color:#e2e8f0;font-size:15px;line-height:1.45}
-  .cta{margin:22px auto 0;display:inline-block;background:#f2ec1f;color:#121212;font-weight:800;border-radius:999px;padding:12px 18px}
-  .ghost{display:block;margin-top:12px;color:#fef9c3;font-size:13px;font-weight:700}
-  .coach{margin-top:18px;background:rgba(255,255,255,.12);border-radius:16px;padding:12px;text-align:left;font-size:14px;line-height:1.4;color:#fff}
-  .nav{position:absolute;left:16px;right:16px;bottom:14px;height:58px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;display:flex;justify-content:space-around;align-items:center;font-size:11px;font-weight:700;color:#64748b}
-  .nav b{color:#0f172a}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .link{color:#1f2933;font-weight:800;font-size:13px}
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .medal{background:#fafafa;border:1px solid #eef1f4;border-radius:16px;padding:8px 6px;text-align:center}
+  .ico{width:46px;height:46px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .gold{background:#f2ec1f;color:#1f2933}
+  .dark{background:#2b2f33;color:#f2ec1f}
+  .lock{background:#f3f4f6;color:#9ca3af;border:1px dashed #d1d5db}
+  .medal b{display:block;font-size:11px}
+  .medal span{font-size:10px;color:#6b7280}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs span{padding:8px 12px;border-radius:999px;background:#f3f4f6;font-size:13px;font-weight:700;color:#4b5563}
+  .tabs span.on{background:#2b2f33;color:#fff}
+  .wide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px}
+  .btn.y{background:#f2ec1f;color:#1f2933}
+  .btn.k{background:#2b2f33;color:#fff}
+  .overlay{position:absolute;inset:0;background:rgba(31,41,51,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+  .modal{width:460px;background:#fff;border-radius:28px;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  .modal .big{width:108px;height:108px;margin:8px auto;border-radius:50%;background:#f2ec1f;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800}
+  .modal h2{margin:6px 0}
+  .note{margin-top:12px;background:#f7f8f4;border-radius:16px;padding:10px 12px;text-align:left;font-size:13px}
+  .actions{display:flex;gap:8px;justify-content:center;margin-top:14px}
 </style>
 </head>
 <body>
 <div class="stage">
-  <section class="phone" id="streaks">
-    <div class="status"><span>9:41</span><span>Gimadd</span></div>
-    <div class="head">
-      <small>Área jugador · Juan García</small>
-      <h1>Tu semana</h1>
+
+  <section class="app" id="streaks">
+    <div class="top">
+      <div class="hello"><div class="av"></div><div><small>Buenos días,</small><b>Miguel Ángel Samper</b></div></div>
     </div>
-    <div class="pad">
-      <div class="pair">
-        <div class="stat practice">
-          <span>Racha de práctica</span>
-          <b>6</b>
-          <em>semanas seguidas</em>
-        </div>
-        <div class="stat wins">
-          <span>Racha de victorias</span>
-          <b>3</b>
-          <em>partidos ganados · récord 5</em>
-        </div>
+    <aside class="side">
+      <div class="logo-clip"><img class="logo" src="app/logo.svg" alt="Gimadd Mentor"></div>
+      <nav class="nav">
+        <a class="on" href="#"><span class="ico">⌂</span>Inicio</a>
+        <a href="#"><span class="ico">▦</span>Agenda<span class="badge">2</span></a>
+        <a href="#"><span class="ico">◎</span>Objetivos</a>
+        <a href="#"><span class="ico">☺</span>Entrenadores<span class="badge">1</span></a>
+        <a href="#"><span class="ico">✉</span>Mensajes</a>
+        <a href="#"><span class="ico">✎</span>Perfil</a>
+        <a href="#"><span class="ico">▣</span>Seguridad</a>
+        <a href="#"><span class="ico">♛</span>Vitrina</a>
+      </nav>
+      <div class="promo"><img src="app/sidebar-card.png" alt=""></div>
+    </aside>
+    <div class="main">
+      <div class="tiles">
+        <div class="tile y"><b>Mi plan de acción</b><span>↗</span></div>
+        <div class="tile k"><b>Mi diario</b><span>↗</span></div>
+        <div class="tile g"><b>Grabar vídeo</b><span>▣</span></div>
+        <div class="tile g"><b>Videoanálisis</b><span>▶</span></div>
       </div>
-      <div class="card">
-        <h2>Esta semana: 1 de 2 prácticas</h2>
-        <p>Cuenta un partido con un objetivo del plan practicado, una clase o un vídeo enviado al entrenador.</p>
-        <div class="bar"><i style="width:50%"></i></div>
-        <div class="weeks">
-          <i class="on">S1</i><i class="on">S2</i><i class="on">S3</i><i class="on">S4</i><i class="on">S5</i><i class="on">S6</i><i>S7</i>
+      <div class="grid">
+        <div class="card">
+          <h2>Tus rachas</h2>
+          <p class="muted">La práctica cuenta por semanas. Las victorias salen de los partidos guardados en el diario.</p>
+          <div class="pair">
+            <div class="streak p"><small>Racha de práctica</small><b>6</b><span>semanas seguidas</span></div>
+            <div class="streak w"><small>Racha de victorias</small><b>3</b><span>ganados · récord 5</span></div>
+          </div>
+          <b>Esta semana: 1 de 2 prácticas</b>
+          <p class="muted">Cuenta un partido con un objetivo del plan practicado, una clase o un vídeo enviado.</p>
+          <div class="bar"><i style="width:50%"></i></div>
+          <div class="weeks"><i class="on">S1</i><i class="on">S2</i><i class="on">S3</i><i class="on">S4</i><i class="on">S5</i><i class="on">S6</i><i>S7</i></div>
         </div>
-      </div>
-      <div class="card">
-        <h2>A un paso del siguiente trofeo</h2>
-        <p>Gana 2 partidos más y desbloqueas «Racha de 5». Llevas 3 de 5.</p>
-        <div class="bar"><i style="width:60%"></i></div>
-      </div>
-      <div class="card">
-        <div class="row" style="margin-top:0">
-          <h2>Vitrina</h2>
-          <span class="link">Ver las 8</span>
-        </div>
-        <div class="shelf">
-          <div class="medal"><div class="ico gold">6</div><b>6 semanas</b><span>Oro</span></div>
-          <div class="medal"><div class="ico bronze">3</div><b>3 victorias</b><span>Bronce</span></div>
-          <div class="medal"><div class="ico lock">5</div><b>5 objetivos</b><span>3 de 5</span></div>
+        <div class="card">
+          <div class="row"><h2>Vitrina</h2><span class="link">Ver las 8</span></div>
+          <p class="muted">Gana 2 partidos más y desbloqueas «Racha de 5». Llevas 3 de 5.</p>
+          <div class="bar"><i style="width:60%"></i></div>
+          <div class="shelf">
+            <div class="medal"><div class="ico gold">6</div><b>6 semanas</b><span>Oro</span></div>
+            <div class="medal"><div class="ico dark">3</div><b>3 victorias</b><span>Bronce</span></div>
+            <div class="medal"><div class="ico lock">5</div><b>5 objetivos</b><span>3 de 5</span></div>
+          </div>
+          <div style="margin-top:12px"><span class="btn y">Registrar partido</span></div>
         </div>
       </div>
     </div>
-    <div class="nav"><span>Inicio</span><b>Rachas</b><span>Vitrina</span><span>Diario</span></div>
   </section>
 
-  <section class="phone" id="cabinet">
-    <div class="status"><span>9:41</span><span>Gimadd</span></div>
-    <div class="head">
-      <small>Colección privada · visible para tu entrenador</small>
-      <h1>Vitrina</h1>
+  <section class="app" id="cabinet">
+    <div class="top">
+      <div class="hello"><div class="av"></div><div><small>Buenos días,</small><b>Miguel Ángel Samper</b></div></div>
     </div>
-    <div class="pad">
-      <div class="tabs">
-        <span class="on">Todas</span><span>Constancia</span><span>Victorias</span><span>Mejora</span><span>Plan</span>
+    <aside class="side">
+      <div class="logo-clip"><img class="logo" src="app/logo.svg" alt="Gimadd Mentor"></div>
+      <nav class="nav">
+        <a href="#"><span class="ico">⌂</span>Inicio</a>
+        <a href="#"><span class="ico">▦</span>Agenda<span class="badge">2</span></a>
+        <a href="#"><span class="ico">◎</span>Objetivos</a>
+        <a href="#"><span class="ico">☺</span>Entrenadores<span class="badge">1</span></a>
+        <a href="#"><span class="ico">✉</span>Mensajes</a>
+        <a href="#"><span class="ico">✎</span>Perfil</a>
+        <a href="#"><span class="ico">▣</span>Seguridad</a>
+        <a class="on" href="#"><span class="ico">♛</span>Vitrina</a>
+      </nav>
+      <div class="promo"><img src="app/sidebar-card.png" alt=""></div>
+    </aside>
+    <div class="main">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <h2 style="margin:0;font-size:28px">Vitrina</h2>
+          <p class="muted">Privada. La ven tú y tu entrenador.</p>
+        </div>
+        <div class="tabs" style="margin:0">
+          <span class="on">Todas</span><span>Constancia</span><span>Victorias</span><span>Mejora</span><span>Plan</span>
+        </div>
       </div>
-      <div class="card" style="margin-top:0">
-        <h2>Destacado por tu entrenador</h2>
-        <p>«Plan cerrado: salida de pared. Esto ya se nota en partido.»</p>
+      <div class="card" style="margin-bottom:12px">
+        <b>Destacado por tu entrenador</b>
+        <p class="muted">«Plan cerrado: salida de pared. Esto ya se nota en partido.»</p>
       </div>
-      <div class="shelf">
+      <div class="wide">
         <div class="medal"><div class="ico gold">★</div><b>Plan cerrado</b><span>12 mar</span></div>
         <div class="medal"><div class="ico gold">6</div><b>6 semanas</b><span>Oro</span></div>
-        <div class="medal"><div class="ico silver">5</div><b>5 victorias</b><span>Récord</span></div>
-        <div class="medal"><div class="ico bronze">3</div><b>3 objetivos</b><span>Bronce</span></div>
-        <div class="medal"><div class="ico silver">1</div><b>Primer plan</b><span>Plata</span></div>
-        <div class="medal"><div class="ico bronze">1</div><b>Primer partido</b><span>Conseguido</span></div>
+        <div class="medal"><div class="ico dark">5</div><b>5 victorias</b><span>Récord</span></div>
+        <div class="medal"><div class="ico dark">3</div><b>3 objetivos</b><span>Bronce</span></div>
+        <div class="medal"><div class="ico gold">1</div><b>Primer plan</b><span>Plata</span></div>
+        <div class="medal"><div class="ico dark">1</div><b>Primer partido</b><span>Conseguido</span></div>
         <div class="medal"><div class="ico lock">5</div><b>5 objetivos</b><span>Faltan 2</span></div>
         <div class="medal"><div class="ico lock">8</div><b>8 semanas</b><span>Faltan 2</span></div>
-        <div class="medal"><div class="ico lock">3</div><b>3 planes</b><span>Faltan 2</span></div>
       </div>
-      <div class="card">
-        <h2>Siguiente copa</h2>
-        <p>Cierra 3 planes de acción. Llevas 1 de 3. El entrenador marca el plan como cerrado.</p>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><b>Siguiente copa</b><span class="link">1 de 3 planes</span></div>
+        <p class="muted">Cierra 3 planes de acción. El entrenador marca el plan como cerrado.</p>
         <div class="bar"><i style="width:33%"></i></div>
       </div>
     </div>
-    <div class="nav"><span>Inicio</span><span>Rachas</span><b>Vitrina</b><span>Diario</span></div>
   </section>
 
-  <section class="phone" id="unlock">
-    <div class="celebrate">
-      <div class="burst">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#121212">TROFEO NUEVO</div>
-        <div class="big">5</div>
+  <section class="app" id="unlock">
+    <div class="top">
+      <div class="hello"><div class="av"></div><div><small>Buenos días,</small><b>Miguel Ángel Samper</b></div></div>
+    </div>
+    <aside class="side">
+      <div class="logo-clip"><img class="logo" src="app/logo.svg" alt="Gimadd Mentor"></div>
+      <nav class="nav">
+        <a href="#"><span class="ico">⌂</span>Inicio</a>
+        <a href="#"><span class="ico">▦</span>Agenda<span class="badge">2</span></a>
+        <a class="on" href="#"><span class="ico">◎</span>Objetivos</a>
+        <a href="#"><span class="ico">☺</span>Entrenadores<span class="badge">1</span></a>
+        <a href="#"><span class="ico">✉</span>Mensajes</a>
+        <a href="#"><span class="ico">✎</span>Perfil</a>
+        <a href="#"><span class="ico">▣</span>Seguridad</a>
+        <a href="#"><span class="ico">♛</span>Vitrina</a>
+      </nav>
+      <div class="promo"><img src="app/sidebar-card.png" alt=""></div>
+    </aside>
+    <div class="main">
+      <div class="card">
+        <h2>Completados</h2>
+        <p class="muted">Defensa derecha · 100% · Prácticas 2 de 2</p>
       </div>
-      <h1>Copa de 5 objetivos</h1>
-      <p>Tu entrenador ha cerrado 5 objetivos. El siguiente es la copa de 10, o cerrar tu segundo plan de acción.</p>
-      <div class="coach"><strong>Marta, entrenadora</strong><br>El saque ya sale bajo presión. Seguimos con la bandeja.</div>
-      <div class="cta">Guardar en la vitrina</div>
-      <span class="ghost">Compartir solo si tú quieres</span>
+    </div>
+    <div class="overlay">
+      <div class="modal">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em">TROFEO NUEVO</div>
+        <div class="big">5</div>
+        <h2>Copa de 5 objetivos</h2>
+        <p class="muted">Tu entrenador ha cerrado 5 objetivos. El siguiente es la copa de 10, o cerrar tu segundo plan de acción.</p>
+        <div class="note"><b>Radu Chercheja</b><br>El saque ya sale bajo presión. Seguimos con la bandeja.</div>
+        <div class="actions"><span class="btn y">Guardar en la vitrina</span><span class="btn k">Seguir</span></div>
+        <p class="muted" style="margin-top:8px">Compartir solo si tú quieres</p>
+      </div>
     </div>
   </section>
+
 </div>
 </body>
 </html>
