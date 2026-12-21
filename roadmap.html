@@ -76,6 +76,8 @@ button,input,select,textarea{font:inherit} [hidden]{display:none!important}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .card-head{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer}
 .card-head:hover{background:var(--soft)}
+.thumb{flex:none;width:88px;height:56px;border-radius:8px;object-fit:cover;background:var(--soft);border:1px solid var(--border);display:block}
+@media (max-width:560px){.thumb{width:72px;height:46px}}
 .pri{flex:none;min-width:42px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:6px 8px;font-family:"IBM Plex Mono",monospace}
 .pri-P0{background:var(--p0-soft);color:var(--p0)}.pri-P1{background:var(--p1-soft);color:var(--p1)}
 .pri-P2{background:var(--p2-soft);color:var(--p2)}.pri-P3{background:var(--p3-soft);color:var(--p3)}
@@ -134,7 +136,7 @@ button,input,select,textarea{font:inherit} [hidden]{display:none!important}
     </div>
   </div>
   <div id="banner"></div>
-  <p class="help">Orden por defecto: prioridad (P0→P3) y luego valor de negocio. Cada ficha tiene descripción, enlaces de referencia (web/app/RRSS) y un bloque <strong>IA</strong> con dificultad, enfoque y riesgos. Los cambios se sincronizan con el equipo.</p>
+  <p class="help">Orden por defecto: prioridad (P0→P3) y luego valor de negocio. Cada ficha lleva una imagen para reconocer la funcionalidad sin abrirla, más descripción, enlaces de referencia (web/app/RRSS) y un bloque <strong>IA</strong> con dificultad, enfoque y riesgos. Los cambios se sincronizan con el equipo.</p>
   <div class="stats" id="stats"></div>
   <div class="toolbar">
     <select id="filterPri"></select>
@@ -184,7 +186,17 @@ var HORIZON = [
   {id:"later", label:"Después (9–18 meses)"},
   {id:"vision", label:"Visión (18m+)"}
 ];
-var MODULES = ["video","crm","pagos","agenda","chat","marketplace","ia","mobile","ops","otro"];
+var MODULES = ["video","crm","pagos","agenda","chat","marketplace","ia","mobile","ops","tactica","otro"];
+var DEFAULT_IMAGE = "assets/roadmap/generic.svg";
+var KNOWN_IMAGES = {
+  rm_video_ai_tags: "assets/roadmap/video-tags.svg",
+  rm_coach_pack_builder: "assets/roadmap/packs.svg",
+  rm_player_streak: "assets/roadmap/streak.svg",
+  rm_marketplace_filters: "assets/roadmap/marketplace.svg",
+  rm_ops_alerts: "assets/roadmap/ops.svg",
+  rm_match_record_analyze: "assets/roadmap/match-record.svg",
+  rm_tactics_board: "assets/roadmap/tactics-board.svg"
+};
 var REF_KINDS = [
   {id:"web", label:"Web"},
   {id:"app", label:"App"},
@@ -200,6 +212,7 @@ var SEED = [
     title:"Marcas automáticas en videoanálisis (IA asistida)",
     description:"El entrenador recibe sugerencias de momentos clave (golpe, error, punto de decisión) sobre el vídeo del jugador para acelerar el feedback, siempre editables antes de enviar.",
     priority:"P1", status:"idea", audience:"coach", module:"video", value:5, effort:4, horizon:"next",
+    image:"assets/roadmap/video-tags.svg",
     refs:[
       {kind:"app", label:"Hudl Sportscode", url:"https://www.hudl.com/products/sportscode"},
       {kind:"web", label:"Dartfish", url:"https://www.dartfish.com/"}
@@ -220,6 +233,7 @@ var SEED = [
     title:"Constructor visual de packs (clases + videoanálisis)",
     description:"El entrenador arma packs con unidades, vigencia y precio en una sola pantalla, con vista previa de lo que verá el jugador en checkout.",
     priority:"P0", status:"planned", audience:"coach", module:"pagos", value:5, effort:3, horizon:"now",
+    image:"assets/roadmap/packs.svg",
     refs:[
       {kind:"web", label:"Teachable bundles", url:"https://teachable.com/"},
       {kind:"app", label:"Mindbody packages", url:"https://www.mindbodyonline.com/"}
@@ -240,6 +254,7 @@ var SEED = [
     title:"Racha de práctica en el diario del jugador",
     description:"El jugador ve días consecutivos de práctica registrada y un recordatorio suave cuando se rompe la racha, ligado a objetivos del plan.",
     priority:"P2", status:"idea", audience:"player", module:"crm", value:3, effort:2, horizon:"later",
+    image:"assets/roadmap/streak.svg",
     refs:[
       {kind:"app", label:"Duolingo streaks", url:"https://www.duolingo.com/"},
       {kind:"instagram", label:"Ejemplos UX fitness", url:"https://www.instagram.com/explore/tags/fitnessapp/"}
@@ -260,6 +275,7 @@ var SEED = [
     title:"Filtros avanzados en marketplace (idioma, zona, especialidad)",
     description:"El jugador filtra entrenadores por ubicación, idioma, especialidad y disponibilidad aproximada, con ordenación transparente (sin boost pagado encubierto).",
     priority:"P1", status:"idea", audience:"player", module:"marketplace", value:4, effort:3, horizon:"next",
+    image:"assets/roadmap/marketplace.svg",
     refs:[
       {kind:"web", label:"ClassPass discover", url:"https://classpass.com/"},
       {kind:"app", label:"Superprof", url:"https://www.superprof.es/"}
@@ -280,6 +296,7 @@ var SEED = [
     title:"Panel ops: pagos fallidos y cuotas en riesgo",
     description:"Vista interna Gimadd con coaches/jugadores en impago, Stripe events fallidos y cola de facturas a reintentar.",
     priority:"P0", status:"idea", audience:"platform", module:"ops", value:5, effort:3, horizon:"now",
+    image:"assets/roadmap/ops.svg",
     refs:[
       {kind:"web", label:"Stripe Dashboard", url:"https://dashboard.stripe.com/"},
       {kind:"web", label:"Linear issue triage", url:"https://linear.app/"}
@@ -300,6 +317,7 @@ var SEED = [
     title:"Grabar y analizar un partido con el móvil (tipo LaPared)",
     description:"El jugador coloca el móvil junto a la pista, graba el partido y recibe vídeo completo, clips de puntos, highlights automáticos, estadísticas (golpes, movimiento, mapa de calor) e insights de juego. El entrenador puede usar ese informe como punto de partida del videoanálisis y del plan de mejora, sin sustituir el criterio del coach.",
     priority:"P1", status:"idea", audience:"both", module:"video", value:5, effort:5, horizon:"later",
+    image:"assets/roadmap/match-record.svg",
     refs:[
       {kind:"instagram", label:"LaPared · Instagram", url:"https://www.instagram.com/lapared.app/"},
       {kind:"web", label:"LaPared · producto", url:"https://lapared.app/"},
@@ -316,6 +334,29 @@ var SEED = [
     },
     notes:"Referencia pedida por Miguel (21 dic 2026): https://www.instagram.com/lapared.app/ — modelo de club (móvil + soporte, sin cámaras fijas) y informe de partido con highlights y stats.",
     author:"Miguel Ángel", createdAt:"2026-12-21T14:31:00.000Z", updatedAt:"2026-12-21T14:31:00.000Z"
+  },
+  {
+    id:"rm_tactics_board",
+    title:"Pizarra táctica en pantalla (pista de pádel)",
+    description:"El entrenador abre una pizarra con la pista de pádel a escala, coloca las dos parejas y dibuja la situación: saque, globo, bajada de pared, cobertura y desplazamientos. Sirve para explicar un ejercicio en clase o dejar al jugador un esquema que puede reabrir después.",
+    priority:"P1", status:"idea", audience:"both", module:"tactica", value:5, effort:3, horizon:"next",
+    image:"assets/roadmap/tactics-board.svg",
+    refs:[
+      {kind:"web", label:"PlayDiagram · pizarra de pádel", url:"https://playdiagram.com/en/sports/padel"},
+      {kind:"web", label:"PlayDiagram · dibujar en la pista", url:"https://playdiagram.com/en/draw/padel"},
+      {kind:"web", label:"Enlyo · animar y compartir la jugada", url:"https://enlyo.com/tactics-board/padel"},
+      {kind:"app", label:"All My Tactics · pádel", url:"https://www.allmytactics.com/apps/padel/"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"La mejor referencia para copiar es PlayDiagram: pizarra en el navegador, pista FIP 20×10 m, cristal y malla como parte de la jugada, y líneas distintas para saque, globo, golpe, carrera y rebote de pared. Enlyo cubre lo que PlayDiagram deja más corto para una sesión: animar por pasos y compartir un enlace. Tackly, PadelTTB y All My Tactics son buenas apps, pero van ligadas a móvil o a un pago para compartir.",
+      approach:"1) Pista de pádel con medidas FIP, red, líneas de saque, cristal de fondo y malla lateral. 2) Fichas de las dos parejas y pelota, arrastrables. 3) Herramientas de dibujo: carrera, pase o golpe, globo, rebote de pared, zona y texto. 4) Guardar el esquema en la ficha del jugador o de la clase. 5) En una segunda fase, pasos animados y enlace de solo lectura para el alumno.",
+      risks:"Una pizarra genérica sin cristal ni malla no sirve para explicar pádel. El dibujo a mano en móvil tiene que ser usable con el dedo. Compartir esquemas con menores exige el mismo control de acceso que el resto del seguimiento.",
+      mvp:"Pista completa, 4 jugadores, pelota, flechas y dibujo libre, guardar imagen y adjuntarla al feedback o a la clase. Sin animación en el primer corte.",
+      tips:"Probad el MVP con 3 coaches en una clase real: si en menos de un minuto pueden explicar un saque y una salida de pared, el alcance es el correcto. Copiad de PlayDiagram el lenguaje de la jugada y de Enlyo, más adelante, el enlace que el jugador abre sin instalar nada."
+    },
+    notes:"Referencia principal elegida el 21 dic 2026: PlayDiagram (navegador, pista FIP con cristal y malla). Enlyo como referencia de animación y enlace compartido. Pedido por Miguel: pizarra en pantalla para dibujar situaciones de juego.",
+    author:"Miguel Ángel", createdAt:"2026-12-21T15:40:00.000Z", updatedAt:"2026-12-21T15:40:00.000Z"
   }
 ];
 
@@ -352,10 +393,30 @@ function mantle(path, method, body){
   });
 }
 
+function safeImage(src){
+  src = String(src||"").trim();
+  if (/^assets\/roadmap\/[a-z0-9._-]+\.(svg|png|jpe?g|webp)$/i.test(src)) return src;
+  if (/^https:\/\//i.test(src)) return src;
+  return "";
+}
+function imageOf(it){
+  return safeImage(it && it.image) || KNOWN_IMAGES[it && it.id] || DEFAULT_IMAGE;
+}
+function ensureRoadmapShape(items){
+  var changed = false;
+  var next = (items||[]).map(function(raw){
+    var hadImage = safeImage(raw && raw.image);
+    var it = normalizeItem(raw);
+    if (hadImage !== it.image) changed = true;
+    return it;
+  });
+  return { items: next, changed: changed };
+}
+
 function normalizeItem(raw){
   var it = Object.assign({
     id: uid(), title:"", description:"", priority:"P2", status:"idea", audience:"both", module:"otro",
-    value:3, effort:3, horizon:"next", refs:[], ai:{difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""},
+    value:3, effort:3, horizon:"next", image:"", refs:[], ai:{difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""},
     notes:"", author:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()
   }, raw||{});
   it.priority = PRI.indexOf(it.priority)>=0 ? it.priority : "P2";
@@ -363,6 +424,7 @@ function normalizeItem(raw){
   it.effort = Math.max(1, Math.min(5, +it.effort||3));
   it.refs = Array.isArray(it.refs) ? it.refs.filter(Boolean) : [];
   it.ai = Object.assign({difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""}, it.ai||{});
+  it.image = imageOf(it);
   return it;
 }
 
@@ -394,7 +456,7 @@ function filtered(){
     if (state.filterAudience && it.audience!==state.filterAudience) return false;
     if (state.filterHorizon && it.horizon!==state.filterHorizon) return false;
     if (!q) return true;
-    var blob = [it.title, it.description, it.module, it.notes, it.ai&&it.ai.summary].join(" ").toLowerCase();
+    var blob = [it.title, it.description, it.module, it.notes, it.image, it.ai&&it.ai.summary].join(" ").toLowerCase();
     return blob.indexOf(q)>=0;
   }));
 }
@@ -429,17 +491,19 @@ function pushRemote(){
 function scheduleSync(){ clearTimeout(state.syncTimer); state.syncTimer=setTimeout(function(){ pullRemote(true); }, SYNC_MS); }
 function pullRemote(quiet){
   return mantle(ROADMAP_PATH, "GET").then(function(data){
-    var items = (data && Array.isArray(data.items)) ? data.items.map(normalizeItem) : [];
+    var items = (data && Array.isArray(data.items)) ? data.items : [];
     if (!items.length && !quiet){
       items = SEED.map(normalizeItem);
       state.items = items; persistLocal();
       return pushRemote();
     }
-    state.items = items; state.dbMode="db"; persistLocal(); showBanner(""); setFootnote(); render(); scheduleSync();
+    var shaped = ensureRoadmapShape(items);
+    state.items = shaped.items; state.dbMode="db"; persistLocal(); showBanner(""); setFootnote(); render(); scheduleSync();
+    if (shaped.changed) return pushRemote();
   }).catch(function(){
     try {
       var local = JSON.parse(localStorage.getItem(LOCAL_KEY)||"null");
-      if (local && Array.isArray(local.items) && local.items.length) state.items = local.items.map(normalizeItem);
+      if (local && Array.isArray(local.items) && local.items.length) state.items = ensureRoadmapShape(local.items).items;
       else state.items = SEED.map(normalizeItem);
     } catch(e){ state.items = SEED.map(normalizeItem); }
     state.dbMode="local"; showBanner("No se pudo sincronizar. Trabajando en este navegador."); setFootnote(); render(); scheduleSync();
@@ -514,6 +578,7 @@ function cardHtml(it){
   return '<article class="card'+open+'" data-id="'+escapeHtml(it.id)+'">'+
     '<div class="card-head" data-toggle="'+escapeHtml(it.id)+'">'+
       '<div class="pri pri-'+escapeHtml(it.priority)+'">'+escapeHtml(it.priority)+'</div>'+
+      '<img class="thumb" src="'+escapeHtml(imageOf(it))+'" alt="" width="88" height="56">'+
       '<div class="card-main">'+
         '<h3>'+escapeHtml(it.title||"(sin título)")+'</h3>'+
         '<div class="desc">'+escapeHtml(it.description||"")+'</div>'+
@@ -588,6 +653,7 @@ function openEditor(item){
         '<div class="grid">'+
           '<div class="field full"><label>Título</label><input id="fTitle" type="text" maxlength="140" value="'+escapeHtml(it.title)+'"></div>'+
           '<div class="field full"><label>Descripción</label><textarea id="fDesc">'+escapeHtml(it.description)+'</textarea></div>'+
+          '<div class="field full"><label>Imagen (ruta assets/roadmap/… o https)</label><input id="fImage" type="text" maxlength="240" value="'+escapeHtml(it.image||"")+'"></div>'+
           '<div class="field"><label>Prioridad</label><select id="fPri">'+PRI.map(function(p){return '<option'+(it.priority===p?' selected':'')+'>'+p+'</option>';}).join("")+'</select></div>'+
           '<div class="field"><label>Estado</label><select id="fStatus">'+STATUS.map(function(s){return '<option value="'+s.id+'"'+(it.status===s.id?' selected':'')+'>'+s.label+'</option>';}).join("")+'</select></div>'+
           '<div class="field"><label>Audiencia</label><select id="fAud">'+AUDIENCE.map(function(s){return '<option value="'+s.id+'"'+(it.audience===s.id?' selected':'')+'>'+s.label+'</option>';}).join("")+'</select></div>'+
@@ -621,6 +687,7 @@ function collectEditor(){
   var it = normalizeItem(state.editing||{});
   it.title = document.getElementById("fTitle").value.trim();
   it.description = document.getElementById("fDesc").value.trim();
+  it.image = safeImage(document.getElementById("fImage").value) || KNOWN_IMAGES[it.id] || DEFAULT_IMAGE;
   it.priority = document.getElementById("fPri").value;
   it.status = document.getElementById("fStatus").value;
   it.audience = document.getElementById("fAud").value;

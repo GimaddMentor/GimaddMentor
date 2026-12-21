@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Grabar partido con el móvil">
+  <rect width="160" height="100" rx="12" fill="#ecfeff"/>
+  <rect x="18" y="16" width="78" height="68" rx="4" fill="#67e8f9" stroke="#0e7490" stroke-width="2"/>
+  <line x1="18" y1="50" x2="96" y2="50" stroke="#0e7490" stroke-width="2"/>
+  <line x1="57" y1="16" x2="57" y2="84" stroke="#0e7490" stroke-width="1.5"/>
+  <circle cx="40" cy="36" r="5" fill="#0f172a"/>
+  <circle cx="72" cy="64" r="5" fill="#0f172a"/>
+  <rect x="108" y="18" width="34" height="64" rx="6" fill="#0f172a"/>
+  <rect x="112" y="24" width="26" height="46" rx="2" fill="#22d3ee"/>
+  <circle cx="125" cy="76" r="3" fill="#f8fafc"/>
+  <circle cx="136" cy="22" r="6" fill="#ef4444"/>
+</svg>

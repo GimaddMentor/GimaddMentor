@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Videoanálisis con marcas">
+  <rect width="160" height="100" rx="12" fill="#0f2740"/>
+  <rect x="14" y="14" width="132" height="58" rx="6" fill="#163656"/>
+  <polygon points="68,28 68,58 96,43" fill="#f2ec1f"/>
+  <rect x="14" y="78" width="132" height="8" rx="4" fill="#244868"/>
+  <rect x="14" y="78" width="54" height="8" rx="4" fill="#38bdf8"/>
+  <circle cx="36" cy="82" r="5" fill="#f2ec1f"/>
+  <circle cx="78" cy="82" r="5" fill="#f97316"/>
+  <circle cx="112" cy="82" r="5" fill="#34d399"/>
+</svg>
