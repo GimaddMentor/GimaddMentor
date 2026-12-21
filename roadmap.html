@@ -76,7 +76,9 @@ button,input,select,textarea{font:inherit} [hidden]{display:none!important}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .card-head{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer}
 .card-head:hover{background:var(--soft)}
-.thumb{flex:none;width:88px;height:56px;border-radius:8px;object-fit:cover;background:var(--soft);border:1px solid var(--border);display:block}
+.thumb{flex:none;width:88px;height:56px;border-radius:8px;object-fit:cover;object-position:center;background:var(--soft);border:1px solid var(--border);display:block}
+.shots{display:flex;gap:12px;overflow:auto;padding:4px 0 8px}
+.shots img{width:180px;height:auto;border-radius:16px;border:1px solid var(--border);background:var(--soft);flex:none}
 @media (max-width:560px){.thumb{width:72px;height:46px}}
 .pri{flex:none;min-width:42px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;padding:6px 8px;font-family:"IBM Plex Mono",monospace}
 .pri-P0{background:var(--p0-soft);color:var(--p0)}.pri-P1{background:var(--p1-soft);color:var(--p1)}
@@ -191,7 +193,9 @@ var DEFAULT_IMAGE = "assets/roadmap/generic.svg";
 var KNOWN_IMAGES = {
   rm_video_ai_tags: "assets/roadmap/video-tags.svg",
   rm_coach_pack_builder: "assets/roadmap/packs.svg",
-  rm_player_streak: "assets/roadmap/streak.svg",
+  rm_player_streak: "assets/roadmap/thumb-streaks.png",
+  rm_trophy_cabinet: "assets/roadmap/thumb-cabinet.png",
+  rm_goal_medals: "assets/roadmap/thumb-unlock.png",
   rm_marketplace_filters: "assets/roadmap/marketplace.svg",
   rm_ops_alerts: "assets/roadmap/ops.svg",
   rm_match_record_analyze: "assets/roadmap/match-record.svg",
@@ -251,24 +255,72 @@ var SEED = [
   },
   {
     id:"rm_player_streak",
-    title:"Racha de práctica en el diario del jugador",
-    description:"El jugador ve días consecutivos de práctica registrada y un recordatorio suave cuando se rompe la racha, ligado a objetivos del plan.",
-    priority:"P2", status:"idea", audience:"player", module:"crm", value:3, effort:2, horizon:"later",
-    image:"assets/roadmap/streak.svg",
+    title:"Rachas de práctica y de partidos ganados",
+    description:"El jugador ve dos rachas en el área de inicio. La de práctica cuenta semanas seguidas con al menos 2 prácticas reales: un partido con un objetivo del plan marcado como practicado, una clase o un vídeo enviado al entrenador. La de victorias cuenta partidos ganados seguidos en el diario, con racha actual y récord. Una derrota cierra solo la racha de victorias. Hay 1 pausa por trimestre, pedida por el jugador y visible para el entrenador, para lesión o viaje.",
+    priority:"P1", status:"idea", audience:"both", module:"crm", value:4, effort:3, horizon:"next",
+    image:"assets/roadmap/thumb-streaks.png",
+    mockups:["assets/roadmap/mock-streaks.png"],
     refs:[
-      {kind:"app", label:"Duolingo streaks", url:"https://www.duolingo.com/"},
-      {kind:"instagram", label:"Ejemplos UX fitness", url:"https://www.instagram.com/explore/tags/fitnessapp/"}
+      {kind:"web", label:"Duolingo · rachas y congelación", url:"https://trophy.so/blog/duolingo-gamification-case-study"},
+      {kind:"web", label:"Strava · racha semanal", url:"https://trophy.so/blog/strava-gamification-case-study"},
+      {kind:"web", label:"Trophy · informe de hábitos 2026", url:"https://trophy.so/insights/gamification-intelligence-report"},
+      {kind:"app", label:"PadelStreak · rachas y vitrina", url:"https://padelstreak.com/"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"La racha engancha cuando protegerla duele más que sumar un día. En pádel la unidad correcta es la semana, como en Strava: un descanso o un viaje no deben romper el hábito. La racha de victorias es la más emocional y tiene que convivir con el diario, porque si el jugador oculta derrotas el entrenador pierde el dato. Trophy mide que quien sostiene una racha de 15 días tiene 2,5 veces más actividad diaria, y que la congelación alarga la racha media 4,5 veces a partir del día 21.",
+      approach:"1) Definir práctica válida y victoria solo con partido guardado en el diario. 2) Mostrar las dos rachas, el récord y el progreso de la semana en el inicio. 3) Una pausa por trimestre, sin borrar el récord. 4) Aviso el jueves si la semana aún no está completa, y resumen el domingo. 5) Enseñar siempre el trofeo más cercano: ‘te faltan 2 victorias’.",
+      risks:"Racha diaria en pádel se rompe por descanso y el jugador abandona. Si la victoria se puede marcar sin diario, se falsea. Los menores necesitan rachas privadas. Un aviso diario cansa.",
+      mvp:"Dos contadores en el inicio, regla semanal de 2 prácticas, racha y récord de victorias, 1 pausa trimestral y un aviso semanal. Sin tabla pública.",
+      tips:"Medid a los 30 días cuántos jugadores registran partido cada semana y cuántos vuelven tras la primera racha rota. Si la pausa no se usa y las rachas mueren en la semana 3, el umbral de 2 prácticas está alto."
+    },
+    notes:"Cambio pedido el 21 dic 2026: completar la racha de práctica con racha de partidos ganados. La práctica pasa de días a semanas porque el pádel tiene descanso. El récord se guarda aunque la racha se rompa.",
+    author:"Miguel Ángel", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-21T15:50:00.000Z"
+  },
+  {
+    id:"rm_trophy_cabinet",
+    title:"Vitrina de trofeos, medallas y copas",
+    description:"Apartado propio del jugador con la colección conseguida y los huecos del siguiente trofeo. Hay cuatro familias: constancia, victorias, mejora y plan de acción. Cada pieza tiene nivel bronce, plata, oro o copa, fecha y el motivo. El entrenador puede destacar un trofeo con una frase. La vitrina es privada: la ven el jugador y su entrenador, y compartir es una decisión del jugador.",
+    priority:"P1", status:"idea", audience:"both", module:"crm", value:5, effort:3, horizon:"next",
+    image:"assets/roadmap/thumb-cabinet.png",
+    mockups:["assets/roadmap/mock-cabinet.png","assets/roadmap/mock-unlock.png"],
+    refs:[
+      {kind:"app", label:"PadelStreak · estantería de medallas", url:"https://padelstreak.com/"},
+      {kind:"web", label:"Apple Fitness · premios y constancia", url:"https://www.strivecloud.io/play/apple-fitness-gamification-playbook"},
+      {kind:"web", label:"Trophy · primer logro el primer día", url:"https://trophy.so/insights/gamification-intelligence-report"}
+    ],
+    ai:{
+      difficulty:"media",
+      summary:"La vitrina engancha porque se ve lo ganado y lo que falta. PadelStreak ya usa una estantería de medallas de pádel con rareza y fecha. En Gimadd el trofeo tiene que nacer del trabajo con el entrenador, no de abrir la app. El informe Trophy 2026 indica que el 43% desbloquea un logro propio el primer día: el primer trofeo debe llegar en la primera sesión.",
+      approach:"1) Vitrina en el menú del jugador, con 3 trofeos destacados en el inicio. 2) Mostrar también los bloqueados, con el progreso (‘3 de 5’). 3) Familias y niveles fijos, para que la colección se entienda de un vistazo. 4) Celebración al desbloquear y botón de guardar. 5) El entrenador destaca uno y escribe una línea. 6) Compartir la tarjeta queda apagado por defecto.",
+      risks:"Trofeos por abrir la app vacían el valor. Una vitrina pública de menores expone datos. Si solo se ven los conseguidos, se pierde el tirón de completar la colección.",
+      mvp:"Vitrina con las 4 familias, huecos bloqueados con progreso, primer trofeo al registrar el primer partido, y celebración simple. Sin tienda ni trofeos de pago.",
+      tips:"Enseñad siempre el hueco más cercano a completarse. Ese ‘faltan 2’ hace volver más que una medalla ya guardada."
+    },
+    notes:"Pedido el 21 dic 2026: vitrina adictiva de medallas y copas. Referencia de pádel: PadelStreak. En Gimadd la pieza se gana con práctica, victoria, objetivo o plan cerrado por el entrenador.",
+    author:"Miguel Ángel", createdAt:"2026-12-21T15:50:00.000Z", updatedAt:"2026-12-21T15:50:00.000Z"
+  },
+  {
+    id:"rm_goal_medals",
+    title:"Medallas al completar objetivos y planes de acción",
+    description:"El entrenador cierra un objetivo o un plan de acción y el jugador recibe la medalla en ese momento. Objetivos completados: 1, 3, 5 y 10. Planes cerrados, cuando todos sus objetivos quedan completados: 1, 3 y 5. El progreso sale de los estados que ya existen en Gimadd: activo, pendiente de revisión y completado. El jugador no puede concederse la medalla subiendo el porcentaje.",
+    priority:"P1", status:"idea", audience:"both", module:"crm", value:5, effort:2, horizon:"next",
+    image:"assets/roadmap/thumb-unlock.png",
+    mockups:["assets/roadmap/mock-unlock.png","assets/roadmap/mock-cabinet.png"],
+    refs:[
+      {kind:"app", label:"PadelStreak · logros con fecha", url:"https://padelstreak.com/"},
+      {kind:"web", label:"Apple Fitness · premios por hitos", url:"https://www.macrumors.com/2022/07/07/apple-fitness-gains-dedicated-awards-in-ios-16/"}
     ],
     ai:{
       difficulty:"baja",
-      summary:"Engagement barato si se evita ansiedad/guilt UX.",
-      approach:"Contador local + sync; congelar racha 1 día/semana opcional; no castigar lesiones.",
-      risks:"Presión excesiva; notificaciones spam; jugadores menores.",
-      mvp:"Solo contador visible + 1 push semanal opt-in.",
-      tips:"Permitid ‘pausa por lesión’ sin romper narrativa del progreso."
+      summary:"Esta es la recompensa que más encaja con Gimadd: el trofeo celebra una mejora que el entrenador ya ha validado. Completar 5 objetivos o cerrar un plan es un hito del producto actual, así que la medalla refuerza el flujo en lugar de inventar otro juego.",
+      approach:"1) Escuchar el paso a completado hecho por el entrenador. 2) Contar objetivos completados y planes cuyos objetivos están todos completados. 3) Entregar la medalla con pantalla de celebración y guardarla en la vitrina. 4) Avisar al entrenador para que pueda añadir una frase. 5) Mostrar en el objetivo el trofeo que desbloquea al cerrarlo.",
+      risks:"Si el jugador puede marcar completado, la medalla se regala. Reactivar un objetivo no debe quitar una medalla ya ganada. Un plan a medias no cuenta como cerrado.",
+      mvp:"Medallas de 1, 3 y 5 objetivos y de 1 plan cerrado, con celebración y hueco en la vitrina. Los umbrales 10 objetivos y 3 planes pueden entrar en la misma entrega si el contador ya existe.",
+      tips:"Poned en la ficha del objetivo la frase ‘al cerrarlo ganas…’. El jugador tiene que ver el premio antes de terminar el trabajo."
     },
-    notes:"",
-    author:"Sistema", createdAt:"2026-12-17T12:00:00.000Z", updatedAt:"2026-12-17T12:00:00.000Z"
+    notes:"Pedido el 21 dic 2026: trofeos o medallas al completar X objetivos o X planes de acción. El cierre lo hace el entrenador, igual que en el modelo actual de objetivos.",
+    author:"Miguel Ángel", createdAt:"2026-12-21T15:50:00.000Z", updatedAt:"2026-12-21T15:50:00.000Z"
   },
   {
     id:"rm_marketplace_filters",
@@ -425,6 +477,7 @@ function normalizeItem(raw){
   it.refs = Array.isArray(it.refs) ? it.refs.filter(Boolean) : [];
   it.ai = Object.assign({difficulty:"media",summary:"",approach:"",risks:"",mvp:"",tips:""}, it.ai||{});
   it.image = imageOf(it);
+  it.mockups = Array.isArray(it.mockups) ? it.mockups.map(safeImage).filter(Boolean) : [];
   return it;
 }
 
@@ -598,6 +651,7 @@ function cardHtml(it){
         '<div class="field"><label>Descripción</label><div style="font-size:14px;line-height:1.5">'+escapeHtml(it.description||"")+'</div></div>'+
         '<div class="field"><label>Notas de equipo</label><div style="font-size:14px;line-height:1.5">'+(it.notes?escapeHtml(it.notes):'<span style="color:var(--faint)">Sin notas</span>')+'</div></div>'+
       '</div>'+
+      (it.mockups && it.mockups.length ? '<div class="field"><label>Así quedaría</label><div class="shots">'+it.mockups.map(function(src){ return '<img src="'+escapeHtml(src)+'" alt="Propuesta de pantalla">'; }).join("")+'</div></div>' : '')+
       '<div class="field"><label>Referencias para inspirarnos</label>'+refsHtml(it.refs)+'</div>'+
       aiHtml(it.ai)+
       '<div class="actions">'+
