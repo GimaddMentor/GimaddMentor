@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<script>document.documentElement.classList.add("gm-locked");</script>
+<script src="gate.js"></script>
+<title>Cuestionario inicial · Gimadd Mentor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--yellow:#f3e000;--lime:#e7f25a;--ink:#1c1c1c;--mute:#6d6d68;--line:#ecece6;--card:#fff;--bg:#f6f6f2}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f4f5f0;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:#1c1c1c}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.nav{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.nav a{text-decoration:none}
+h1{margin:6px 0 0;font-size:28px;letter-spacing:-.03em}
+.lead{margin:4px 0 0;color:#5c5c56;max-width:62ch;font-size:14px;line-height:1.45}
+.layout{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #e4e4dc;border-radius:18px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:18px}
+.panel p,.panel li{font-size:13.5px;line-height:1.45;color:#3f3f3a}
+.panel ol{margin:8px 0 0;padding-left:18px}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.steps button{text-align:left;border:1px solid #e4e4dc;background:#fafaf6;border-radius:12px;padding:9px 11px;cursor:pointer;font-weight:700}
+.steps button.on{background:#1c1c1c;color:#f3e000;border-color:#1c1c1c}
+.note{margin-top:12px;font-size:12.5px;color:#6a6a64}
+.stage{display:flex;justify-content:center}
+.phone{width:min(100%,390px);height:780px;border-radius:42px;background:#111;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.screen{height:100%;border-radius:34px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.head{background:linear-gradient(115deg,#f6e000 0%,#f3ea2a 46%,#d8f04a 100%);padding:16px 14px 22px;position:relative;flex:none}
+.head svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;display:block}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.brandline{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;min-height:34px}
+.brandline.plain{display:none}
+.brandline i{width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3e000;display:flex;align-items:center;justify-content:center;font-style:normal}
+.who{display:flex;align-items:center;gap:8px}
+.who img.av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#f3e000}
+.who small,.who em{display:block;font-style:normal;font-size:11px;color:#3d3d28;line-height:1.1}
+.who{min-width:132px;margin-left:auto}
+.who b{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.15;white-space:nowrap}
+.who b img{width:14px;height:14px}
+.body{flex:1;overflow:auto;padding:8px 12px 92px;position:relative}
+.navb{position:absolute;left:12px;right:12px;bottom:12px;height:58px;border-radius:999px;background:rgba(236,244,170,.92);display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:0 8px 20px rgba(40,50,10,.08)}
+.navb span{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35);font-size:16px}
+.navb .on{width:auto;padding:0 12px;background:#fff;gap:6px;font-size:13px;font-weight:800}
+.navb .on img{width:22px;height:22px}
+.backline{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.backline button,.iconbtn{width:36px;height:36px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.backline strong{flex:1;text-align:center;font-size:15px;margin-right:36px}
+.msg{display:flex;gap:8px;margin:10px 0;align-items:flex-start}
+.msg>div{min-width:0;flex:1}
+.msg img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.bubble{background:#fff;border-radius:16px;padding:8px 10px;max-width:100%;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.mine .bubble{margin-left:auto;max-width:70%}
+.bubble b{display:block;font-size:13px;white-space:nowrap}
+.titlecard{background:#fff;border-radius:22px;padding:14px 16px;margin:-8px 0 10px;box-shadow:0 8px 18px rgba(0,0,0,.05);display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;position:relative;z-index:1}
+.titlecard i{width:34px;height:34px;border-radius:50%;background:#f3e000;display:flex;align-items:center;justify-content:center;font-style:normal}
+.bubble p{margin:2px 0 0;font-size:14px}
+.time{font-size:11px;color:#8a8a82;margin-top:3px}
+.mine{justify-content:flex-end}
+.mine .bubble{background:#f3e000}
+.qcard{background:#fff;border-radius:20px;padding:12px;margin-top:8px;box-shadow:0 8px 18px rgba(0,0,0,.05)}
+.qcard .k{font-size:11px;font-weight:800;letter-spacing:.04em;color:#7a7a72}
+.qcard h3{margin:4px 0;font-size:16px}
+.qcard p{margin:0;font-size:13px;color:#555;line-height:1.35}
+.status{display:inline-flex;margin-top:8px;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800;background:#f3e000}
+.status.ok{background:#1c1c1c;color:#f3e000}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btn{border:0;border-radius:999px;min-height:46px;display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;font-weight:800;cursor:pointer;width:100%}
+.btn i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.btn.y{background:#f3e000;color:#1c1c1c}.btn.y i{background:#1c1c1c;color:#f3e000}
+.btn.k{background:#2b2b2b;color:#fff}.btn.k i{background:#f3e000;color:#1c1c1c}
+.btn.ghost{background:#f3f3ee;justify-content:center;padding:0 14px}
+.search{display:flex;gap:8px;margin:4px 0 10px}
+.search input{flex:1;border:0;border-radius:999px;padding:11px 14px;background:#fff}
+.search button{width:42px;height:42px;border:0;border-radius:50%;background:#fff}
+.coach{background:#fff;border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:0 8px 18px rgba(0,0,0,.05)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+.pill.k{background:#2b2b2b;color:#fff}.pill.y{background:#e7f25a}
+.coach h3{margin:10px 0 2px;text-align:center}
+.coach .meta{font-size:12px;color:#666}
+.coach .bio{display:grid;grid-template-columns:78px 1fr;gap:8px;margin-top:8px;font-size:13px;line-height:1.35}
+.coach .bio img{width:78px;height:78px;border-radius:16px;object-fit:cover}
+.profile{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.profile b{display:block}
+.sec{display:flex;gap:6px;overflow:auto;margin-bottom:8px}
+.sec button{border:0;border-radius:999px;padding:7px 10px;background:#ecece6;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.sec button.on{background:#1c1c1c;color:#f3e000}
+.q{background:#fff;border-radius:16px;padding:10px;margin-bottom:8px}
+.q label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.q .req{color:#8a6a00;font-size:11px;font-weight:800}
+.q input[type=text],.q textarea{width:100%;border:1px solid #e4e4dc;border-radius:12px;padding:9px 10px;background:#fafaf7}
+.q textarea{min-height:72px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button,.scale button{border:1px solid #e0e0d8;background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer;font-weight:700;font-size:13px}
+.opts button.on,.scale button.on{background:#1c1c1c;color:#f3e000;border-color:#1c1c1c}
+.scale{display:flex;flex-wrap:wrap;gap:5px}
+.scale button{width:32px;height:32px;padding:0}
+.err{color:#9a3412;font-size:12px;font-weight:700;margin:0 0 8px}
+.answer{border-top:1px solid #f0f0ea;padding:8px 0}
+.answer small{color:#777}
+.doc{background:#fff;padding:14px;font-size:12.5px;line-height:1.4}
+.doc h2{margin:0 0 6px;font-size:18px}
+.editor label{display:block;font-size:12px;font-weight:800;margin:8px 0 4px}
+.editor input,.editor textarea{width:100%;max-width:100%;border:1px solid #e4e4dc;border-radius:10px;padding:8px}
+.qedit{background:#fff;border-radius:12px;padding:8px;margin-top:6px}
+.rowbtns{display:flex;gap:6px;margin-top:6px}
+.rowbtns button{border:0;background:#f1f1ea;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer}
+.switch{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:10px;margin:8px 0;font-weight:700;font-size:13px}
+@media print{
+  body *{visibility:hidden}
+  #printDoc,#printDoc *{visibility:visible}
+  #printDoc{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="nav">
+        <a href="index.html">← Inicio</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="feedback.html">Feedback QA</a>
+      </div>
+      <h1>Cuestionario inicial</h1>
+      <p class="lead">Una encuesta por cada relación entre entrenador y jugador. Llega al chat tras la primera compra confirmada. El diseño sigue las pantallas actuales de Mensajes y Mis entrenadores.</p>
+    </div>
+    <button class="steps" id="resetBtn" type="button" style="border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer">Reiniciar demo</button>
+  </div>
+  <div class="layout">
+    <aside class="panel">
+      <h2>Cómo se usa</h2>
+      <ol>
+        <li>El jugador compra un servicio. Si es la primera compra confirmada con ese entrenador, el chat recibe una sola tarjeta.</li>
+        <li>Puede guardar el borrador y seguir después. El 0 en una escala de 0 a 10 cuenta como respuesta.</li>
+        <li>Al enviar, el entrenador ve las respuestas. Los dos pueden abrir el mismo documento.</li>
+        <li>Otro entrenador tiene su propio cuestionario. Una segunda compra no vuelve a enviarlo.</li>
+      </ol>
+      <div class="steps" id="steps"></div>
+      <p class="note">Propuesta visual para el equipo. Los datos se quedan en este navegador y no entran en la app real.</p>
+    </aside>
+    <div class="stage">
+      <div class="phone"><div class="screen" id="screen"></div></div>
+    </div>
+  </div>
+</div>
+<div id="printDoc" hidden></div>
+<script>
+window.GimaddGate.then(function () {
+  document.documentElement.classList.remove("gm-locked");
+  boot();
+});
+
+function boot(){
+  const KEY = "gm_cuestionario_demo_v1";
+  const COACHES = {
+    miguel: {id:"miguel", name:"Miguel Ángel GD", city:"Pilar de la Horadada, ES", years:"4 años de experiencia", bio:"Soy Miguel Ángel, entrenador de pádel con más de 10 años de experiencia.", photo:"assets/cuestionario/miguel-card.png", chat:"assets/cuestionario/miguel-chat.png"},
+    radu: {id:"radu", name:"Radu Chercheja", city:"Alicante, ES", years:"2-4 años de experiencia", bio:"Soy Radu entrenador de pádel con 5 años de experiencia profesional y una pasión que va mucho más allá de enseñar golpes.", photo:"assets/cuestionario/radu.png", chat:"assets/cuestionario/radu.png"}
+  };
+  const STANDARD = {
+    title: "Vamos a conocer tu juego",
+    intro: "Cuéntame cómo juegas y qué quieres mejorar. Así podré preparar el primer análisis y adaptar nuestro trabajo a ti.",
+    sections: [
+      {id:"s1", title:"Situación actual", questions:[
+        {id:"q1", text:"¿Cuántas clases con entrenador tienes a la semana?", type:"choice", required:true, options:["Ninguna","1","2","3 o más"]},
+        {id:"q2", text:"¿Cuántos partidos juegas a la semana?", type:"choice", required:true, options:["Menos de 1","1","2","3 o más"]},
+        {id:"q3", text:"¿Participas en torneos? ¿En qué categoría?", type:"short", required:false}
+      ]},
+      {id:"s2", title:"Tu juego", questions:[
+        {id:"q4", text:"¿Cómo describirías tu juego ahora?", type:"long", required:true},
+        {id:"q5", text:"¿Cuáles son tus puntos más fuertes?", type:"long", required:true},
+        {id:"q6", text:"¿Qué es lo que más te cuesta?", type:"long", required:true},
+        {id:"q7", text:"¿En qué lado de la pista juegas normalmente?", type:"choice", required:true, options:["Derecha","Revés","Los dos"]},
+        {id:"q8", text:"¿Dónde te sientes más seguro?", type:"choice", required:false, options:["Fondo","Red","Las dos zonas"]},
+        {id:"q9", text:"¿Sueles jugar con la misma pareja?", type:"choice", required:false, options:["Sí","No","A veces"]}
+      ]},
+      {id:"s3", title:"Objetivos y expectativas", questions:[
+        {id:"q10", text:"¿Qué quieres conseguir en los próximos 3 meses?", type:"long", required:true},
+        {id:"q11", text:"¿Qué es lo que más te frena para progresar?", type:"long", required:true},
+        {id:"q12", text:"¿Qué esperas de nuestro trabajo juntos?", type:"long", required:true},
+        {id:"q13", text:"¿Cuánto tiempo a la semana puedes dedicar a practicar?", type:"short", required:false}
+      ]},
+      {id:"s4", title:"Autoevaluación técnica", questions:[
+        ["q14","Derecha"],["q15","Revés"],["q16","Saque"],["q17","Salida de pared de derecha"],["q18","Salida de pared de revés"],["q19","Volea de derecha"],["q20","Volea de revés"],["q21","Bandeja"],["q22","Víbora"],["q23","Remate"],["q24","Posición en la pista"],["q25","Defensa en el fondo"],["q26","Ataque en la red"]
+      ].map(function(pair){ return {id:pair[0], text:pair[1]+". 0 es muy inseguro y 10 es muy seguro.", type:"scale", required:false, min:0, max:10}; })},
+      {id:"s5", title:"Motivación", questions:[
+        {id:"q27", text:"¿Qué te llevó a empezar a entrenar conmigo?", type:"long", required:false},
+        {id:"q28", text:"¿Cuánta motivación tienes para empezar?", type:"scale", required:false, min:1, max:10},
+        {id:"q29", text:"¿Quieres añadir algo sobre tu juego?", type:"long", required:false}
+      ]}
+    ]
+  };
+
+  const steps = [
+    ["compra","1 · Compra del servicio"],
+    ["chat","2 · Tarjeta en el chat"],
+    ["form","3 · El jugador responde"],
+    ["done","4 · Respuestas y documento"],
+    ["coach","5 · Ficha del entrenador"],
+    ["editor","6 · Editor del entrenador"]
+  ];
+
+  let state = load();
+  const screen = document.getElementById("screen");
+  const stepsEl = document.getElementById("steps");
+
+  function fresh(){
+    return {
+      view:"chat", coachId:"miguel", section:0, preview:false, error:"",
+      autoSend:true, version:1,
+      published: clone(STANDARD), draftTpl: clone(STANDARD),
+      requests: {
+        miguel: makeRequest("miguel"),
+        radu: null
+      }
+    };
+  }
+  function makeRequest(coachId){
+    return {coachId:coachId, status:"pending", source:"purchase", draft:{}, answers:null, completedAt:"", snapshot:clone(STANDARD), version:1};
+  }
+  function clone(v){ return JSON.parse(JSON.stringify(v)); }
+  function load(){
+    try { const raw = localStorage.getItem(KEY); if(raw) return Object.assign(fresh(), JSON.parse(raw)); } catch(e){}
+    return fresh();
+  }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+  function coach(){ return COACHES[state.coachId]; }
+  function req(){ return state.requests[state.coachId]; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function header(title){
+    return '<header class="head"><div class="head-row"><div class="brandline'+(title?"":" plain")+'"><i>▣</i>'+esc(title)+'</div><div class="who"><img class="av" src="assets/cuestionario/player.png" alt=""><div><small>Buenos días,</small><b>Miguel Ángel Sa. <img src="assets/cuestionario/pelota.png" alt=""></b></div></div></div><svg class="wave" viewBox="0 0 390 26" preserveAspectRatio="none"><path d="M0 10 C 70 26, 140 26, 200 12 C 270 0, 330 4, 390 16 L 390 26 L 0 26 Z" fill="#f6f6f2"/></svg></header>';
+  }
+  function nav(active){
+    const ico = {
+      home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
+      cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+      target:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+      coach:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg>',
+      chat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8"><path d="M5 6h14v10H9l-4 3z"/></svg>'
+    };
+    return '<div class="navb"><span>'+ico.home+'</span><span>'+ico.cal+'</span><span>'+ico.target+'</span><span class="'+(active==="coach"?"on":"")+'">'+(active==="coach"?'<img src="assets/cuestionario/pelota.png" alt=""> Entrenadores':ico.coach)+'</span><span class="'+(active==="chat"?"on":"")+'">'+(active==="chat"?'<img src="assets/cuestionario/pelota.png" alt=""> Chats':ico.chat)+'</span></div>';
+  }
+  function setView(view){ state.view=view; state.error=""; save(); render(); }
+
+  function ensurePurchase(coachId){
+    state.coachId = coachId;
+    if(!state.requests[coachId]){
+      if(state.autoSend) state.requests[coachId] = makeRequest(coachId);
+    }
+    state.view = "chat";
+    save(); render();
+  }
+
+  function renderSteps(){
+    stepsEl.innerHTML = steps.map(function(s){
+      return '<button type="button" data-view="'+s[0]+'" class="'+(state.view===s[0]?"on":"")+'">'+s[1]+'</button>';
+    }).join("");
+  }
+
+  function render(){
+    renderSteps();
+    if(state.view==="compra") screen.innerHTML = viewCompra();
+    else if(state.view==="form") screen.innerHTML = viewForm();
+    else if(state.view==="done") screen.innerHTML = viewDone();
+    else if(state.view==="coach") screen.innerHTML = viewCoach();
+    else if(state.view==="editor") screen.innerHTML = viewEditor();
+    else screen.innerHTML = viewChat();
+    bind();
+  }
+
+  function viewCompra(){
+    return header("") + '<div class="body"><div class="titlecard"><i>⚑</i> Mis entrenadores</div><div class="search"><input placeholder="Buscar por nombre o ciudad" readonly><button type="button">⌖</button><button type="button">⚙</button></div>' +
+      Object.keys(COACHES).map(function(id){
+        const c = COACHES[id];
+        const r = state.requests[id];
+        const label = !r ? "Comprar servicio" : (r.status==="completed" ? "Cuestionario ya enviado" : "Ver cuestionario en el chat");
+        return '<article class="coach"><div class="pills"><span class="pill k">'+esc(c.years)+'</span><span class="pill y">Verificado</span></div><h3>'+esc(c.name)+'</h3><div class="meta">⌖ '+esc(c.city)+'</div><div class="bio"><img src="'+c.photo+'" alt=""><p>'+esc(c.bio)+'</p></div><div class="actions"><button class="btn y" type="button"><i>◉</i> Ver perfil</button><button class="btn k" type="button" data-buy="'+id+'"><i>◉</i> '+label+'</button></div></article>';
+      }).join("") + '</div>' + nav("coach");
+  }
+
+  function viewChat(){
+    const c = coach();
+    const r = req();
+    let card = '<p class="profile">Todavía no hay cuestionario con '+esc(c.name)+'. La compra confirmada lo envía una sola vez.</p>';
+    if(r){
+      const done = r.status==="completed";
+      card = '<article class="qcard"><div class="k">'+esc(c.name)+'</div><h3>'+esc(r.snapshot.title)+'</h3><p>'+esc(r.snapshot.intro)+'</p><span class="status '+(done?"ok":"")+'">'+(done?"Completado":"Pendiente")+'</span><div class="actions">' +
+        (done
+          ? '<button class="btn y" type="button" data-go="done"><i>→</i> Ver respuestas</button><button class="btn k" type="button" data-pdf="1"><i>↓</i> Descargar PDF</button>'
+          : '<button class="btn y" type="button" data-go="form"><i>→</i> '+(hasDraft(r)?"Continuar":"Responder")+'</button>') +
+        '</div></article>';
+    }
+    return header("Mensajes") + '<div class="body"><div class="backline"><button type="button" data-go="compra">←</button><strong>Chat con '+esc(c.name)+'</strong></div>' +
+      '<div class="msg"><img src="'+c.chat+'" alt=""><div><div class="bubble"><b>'+esc(c.name)+'</b><p>Hola Miguel Ángel</p></div><div class="time">17:11</div></div></div>' +
+      card +
+      '<div class="msg mine"><div><div class="bubble"><p>Dime</p></div><div class="time">17:12</div></div></div>' +
+      '<div class="actions"><button class="btn ghost" type="button" data-coach="'+(state.coachId==="miguel"?"radu":"miguel")+'">Abrir el chat con '+(state.coachId==="miguel"?"Radu":"Miguel Ángel GD")+'</button></div>' +
+      '</div>' + nav("chat");
+  }
+  function hasDraft(r){ return r && r.draft && Object.keys(r.draft).length>0; }
+
+  function currentForm(){
+    if(state.preview) return state.draftTpl;
+    const r = req();
+    return r ? r.snapshot : state.published;
+  }
+  function answersBag(){
+    if(state.preview) return state.previewAnswers || (state.previewAnswers={});
+    const r = req();
+    return r ? r.draft : {};
+  }
+
+  function viewForm(){
+    const form = currentForm();
+    const bag = answersBag();
+    const sec = form.sections[state.section] || form.sections[0];
+    const r = req();
+    if(!state.preview && r && r.status==="completed") return viewDone();
+    return header("Cuestionario") + '<div class="body"><div class="backline"><button type="button" data-go="chat">←</button><strong>'+esc(form.title)+'</strong></div>' +
+      '<div class="profile"><b>Miguel Ángel Sánchez</b>Estos datos salen de tu perfil. No hace falta repetirlos.</div>' +
+      '<p style="font-size:13px;color:#555;margin:0 0 8px">'+esc(form.intro)+'</p>' +
+      '<div class="sec">'+form.sections.map(function(s,i){ return '<button type="button" data-sec="'+i+'" class="'+(i===state.section?"on":"")+'">'+esc(s.title)+'</button>'; }).join("")+'</div>' +
+      (state.error?'<p class="err">'+esc(state.error)+'</p>':'') +
+      sec.questions.map(function(q){ return questionHtml(q, bag[q.id]); }).join("") +
+      '<div class="actions"><button class="btn ghost" type="button" data-draft="1">Guardar y seguir luego</button>' +
+      (state.section < form.sections.length-1
+        ? '<button class="btn y" type="button" data-next="1"><i>→</i> Siguiente apartado</button>'
+        : '<button class="btn k" type="button" data-send="1"><i>→</i> '+(state.preview?"Cerrar vista previa":"Enviar cuestionario")+'</button>') +
+      '</div></div>';
+  }
+
+  function questionHtml(q, value){
+    let control = "";
+    if(q.type==="choice"){
+      control = '<div class="opts">'+q.options.map(function(opt){ return '<button type="button" data-q="'+q.id+'" data-val="'+esc(opt)+'" class="'+(value===opt?"on":"")+'">'+esc(opt)+'</button>'; }).join("")+'</div>';
+    } else if(q.type==="scale"){
+      let btns = "";
+      for(let n=q.min;n<=q.max;n++) btns += '<button type="button" data-q="'+q.id+'" data-val="'+n+'" class="'+(String(value)===String(n)?"on":"")+'">'+n+'</button>';
+      control = '<div class="scale">'+btns+'</div>';
+    } else if(q.type==="long"){
+      control = '<textarea data-input="'+q.id+'">'+esc(value||"")+'</textarea>';
+    } else {
+      control = '<input type="text" data-input="'+q.id+'" value="'+esc(value||"")+'">';
+    }
+    return '<div class="q"><label>'+esc(q.text)+(q.required?' <span class="req">Obligatoria</span>':'')+'</label>'+control+'</div>';
+  }
+
+  function missing(form, bag){
+    const miss = [];
+    form.sections.forEach(function(sec){
+      sec.questions.forEach(function(q){
+        if(!q.required) return;
+        const v = bag[q.id];
+        const empty = v===undefined || v===null || String(v).trim()==="";
+        if(empty) miss.push(q.text);
+      });
+    });
+    return miss;
+  }
+
+  function viewDone(){
+    const r = req();
+    if(!r || r.status!=="completed") return viewChat();
+    return header("Respuestas") + '<div class="body"><div class="backline"><button type="button" data-go="chat">←</button><strong>Cuestionario completado</strong></div>' + answersHtml(r) +
+      '<div class="actions"><button class="btn k" type="button" data-pdf="1"><i>↓</i> Descargar PDF</button></div></div>';
+  }
+  function answersHtml(r){
+    return '<div class="profile"><b>'+esc(coach().name)+'</b>Enviado el '+esc(r.completedAt)+' · versión '+r.version+'</div>' +
+      r.snapshot.sections.map(function(sec){
+        return '<div class="q"><b>'+esc(sec.title)+'</b>'+sec.questions.map(function(q){
+          const v = r.answers[q.id];
+          const shown = (v===undefined || v===null || String(v).trim()==="") ? "Sin respuesta" : v;
+          return '<div class="answer"><small>'+esc(q.text)+'</small><div>'+esc(shown)+'</div></div>';
+        }).join("")+'</div>';
+      }).join("");
+  }
+
+  function viewCoach(){
+    const r = req();
+    let body = '<p class="profile">Este jugador aún no tiene cuestionario con '+esc(coach().name)+'.</p><div class="actions"><button class="btn y" type="button" data-manual="1"><i>→</i> Enviar cuestionario</button></div>';
+    if(r && r.status==="pending") body = '<p class="profile">Pendiente. El jugador puede continuar el mismo cuestionario. No se crea otro.</p><div class="actions"><button class="btn ghost" type="button" data-go="chat">Ver la tarjeta del chat</button></div>';
+    if(r && r.status==="completed") body = answersHtml(r) + '<div class="actions"><button class="btn k" type="button" data-pdf="1"><i>↓</i> Descargar PDF</button></div>';
+    return header("Jugador") + '<div class="body"><div class="backline"><button type="button" data-go="editor">←</button><strong>Ficha de Miguel Ángel</strong></div>' +
+      '<div class="actions" style="margin-bottom:8px"><button class="btn ghost" type="button" data-coach="miguel">Con Miguel Ángel GD</button><button class="btn ghost" type="button" data-coach="radu">Con Radu Chercheja</button></div>' +
+      body + '</div>';
+  }
+
+  function viewEditor(){
+    const t = state.draftTpl;
+    return header("Entrenador") + '<div class="body editor"><div class="backline"><button type="button" data-go="coach">←</button><strong>Cuestionario inicial</strong></div>' +
+      '<div class="switch"><span>Enviar al comprar un servicio</span><button type="button" data-auto="1">'+(state.autoSend?"Activado":"Desactivado")+'</button></div>' +
+      '<label>Título</label><input data-tpl="title" value="'+esc(t.title)+'">' +
+      '<label>Mensaje inicial</label><textarea data-tpl="intro">'+esc(t.intro)+'</textarea>' +
+      t.sections.map(function(sec, si){
+        return '<div class="qedit"><b>'+esc(sec.title)+'</b>'+sec.questions.map(function(q, qi){
+          return '<div class="qedit"><input data-qtext="'+si+':'+qi+'" value="'+esc(q.text)+'"><div class="rowbtns"><button type="button" data-req="'+si+':'+qi+'">'+(q.required?"Obligatoria":"Opcional")+'</button><button type="button" data-up="'+si+':'+qi+'">Subir</button></div></div>';
+        }).join("")+'<div class="rowbtns"><button type="button" data-add="'+si+'">Añadir pregunta</button></div></div>';
+      }).join("") +
+      '<div class="actions"><button class="btn ghost" type="button" data-preview="1">Vista previa</button><button class="btn y" type="button" data-publish="1"><i>→</i> Publicar versión '+(state.version+1)+'</button><button class="btn ghost" type="button" data-restore="1">Recuperar plantilla</button><button class="btn k" type="button" data-go="coach"><i>→</i> Ver ficha del jugador</button></div>' +
+      '<p class="note">Publicada ahora: versión '+state.version+'. Un cuestionario ya enviado conserva la versión con la que salió.</p></div>';
+  }
+
+  function collectInputs(){
+    const bag = answersBag();
+    screen.querySelectorAll("[data-input]").forEach(function(el){ bag[el.getAttribute("data-input")] = el.value; });
+  }
+
+  function bind(){
+    screen.querySelectorAll("[data-go]").forEach(function(b){ b.onclick = function(){ setView(b.getAttribute("data-go")); }; });
+    screen.querySelectorAll("[data-buy]").forEach(function(b){ b.onclick = function(){ ensurePurchase(b.getAttribute("data-buy")); }; });
+    screen.querySelectorAll("[data-coach]").forEach(function(b){ b.onclick = function(){ state.coachId=b.getAttribute("data-coach"); state.section=0; save(); render(); }; });
+    screen.querySelectorAll("[data-sec]").forEach(function(b){ b.onclick = function(){ collectInputs(); state.section=Number(b.getAttribute("data-sec")); save(); render(); }; });
+    screen.querySelectorAll("[data-q]").forEach(function(b){ b.onclick = function(){ collectInputs(); answersBag()[b.getAttribute("data-q")] = b.getAttribute("data-val"); save(); render(); }; });
+    screen.querySelectorAll("[data-input]").forEach(function(el){ el.onchange = function(){ answersBag()[el.getAttribute("data-input")] = el.value; save(); }; });
+    const draft = screen.querySelector("[data-draft]");
+    if(draft) draft.onclick = function(){ collectInputs(); save(); setView("chat"); };
+    const next = screen.querySelector("[data-next]");
+    if(next) next.onclick = function(){ collectInputs(); state.section += 1; save(); render(); };
+    const send = screen.querySelector("[data-send]");
+    if(send) send.onclick = function(){
+      collectInputs();
+      if(state.preview){ state.preview=false; state.previewAnswers={}; setView("editor"); return; }
+      const r = req();
+      const miss = missing(r.snapshot, r.draft);
+      if(miss.length){ state.error = "Faltan respuestas obligatorias. Revisa todos los apartados."; state.section = 0; save(); render(); return; }
+      if(r.status!=="completed"){
+        r.status = "completed";
+        r.answers = clone(r.draft);
+        r.completedAt = new Date().toLocaleString("es-ES");
+      }
+      setView("done");
+    };
+    screen.querySelectorAll("[data-pdf]").forEach(function(b){ b.onclick = downloadPdf; });
+    const manual = screen.querySelector("[data-manual]");
+    if(manual) manual.onclick = function(){
+      if(!state.requests[state.coachId]) state.requests[state.coachId] = makeRequest(state.coachId);
+      state.requests[state.coachId].source = "manual";
+      setView("chat");
+    };
+    const auto = screen.querySelector("[data-auto]");
+    if(auto) auto.onclick = function(){ state.autoSend = !state.autoSend; save(); render(); };
+    screen.querySelectorAll("[data-tpl]").forEach(function(el){ el.onchange = function(){ state.draftTpl[el.getAttribute("data-tpl")] = el.value; save(); }; });
+    screen.querySelectorAll("[data-qtext]").forEach(function(el){ el.onchange = function(){ const p=el.getAttribute("data-qtext").split(":"); state.draftTpl.sections[p[0]].questions[p[1]].text = el.value; save(); }; });
+    screen.querySelectorAll("[data-req]").forEach(function(b){ b.onclick = function(){ const p=b.getAttribute("data-req").split(":"); const q=state.draftTpl.sections[p[0]].questions[p[1]]; q.required=!q.required; save(); render(); }; });
+    screen.querySelectorAll("[data-up]").forEach(function(b){ b.onclick = function(){ const p=b.getAttribute("data-up").split(":").map(Number); const arr=state.draftTpl.sections[p[0]].questions; if(p[1]>0){ const tmp=arr[p[1]-1]; arr[p[1]-1]=arr[p[1]]; arr[p[1]]=tmp; } save(); render(); }; });
+    screen.querySelectorAll("[data-add]").forEach(function(b){ b.onclick = function(){ const si=Number(b.getAttribute("data-add")); state.draftTpl.sections[si].questions.push({id:"n"+Date.now(), text:"Nueva pregunta", type:"short", required:false}); save(); render(); }; });
+    const preview = screen.querySelector("[data-preview]");
+    if(preview) preview.onclick = function(){ state.preview=true; state.previewAnswers={}; state.section=0; setView("form"); };
+    const publish = screen.querySelector("[data-publish]");
+    if(publish) publish.onclick = function(){
+      const t = state.draftTpl;
+      const bad = !t.title.trim() || t.sections.some(function(s){ return !s.questions.length || s.questions.some(function(q){ return !q.text.trim() || (q.type==="choice" && q.options.filter(Boolean).length<2); }); });
+      if(bad){ alert("Antes de publicar hace falta un título y preguntas con texto."); return; }
+      state.published = clone(t); state.version += 1; save(); render();
+    };
+    const restore = screen.querySelector("[data-restore]");
+    if(restore) restore.onclick = function(){ if(confirm("Esto sustituye el borrador por la plantilla inicial. Las respuestas ya enviadas se mantienen.")){ state.draftTpl = clone(STANDARD); save(); render(); } };
+  }
+
+  function downloadPdf(){
+    const r = req();
+    if(!r || r.status!=="completed") return;
+    const doc = document.getElementById("printDoc");
+    doc.hidden = false;
+    doc.innerHTML = '<div class="doc"><h2>'+esc(r.snapshot.title)+'</h2><p>Jugador: Miguel Ángel Sánchez<br>Entrenador: '+esc(coach().name)+'<br>Fecha: '+esc(r.completedAt)+'<br>Versión: '+r.version+'</p>'+answersHtml(r)+'</div>';
+    window.print();
+    doc.hidden = true;
+  }
+
+  stepsEl.onclick = function(e){
+    const b = e.target.closest("[data-view]");
+    if(!b) return;
+    const view = b.getAttribute("data-view");
+    if(view==="form" && (!req() || req().status==="completed")) state.view = req() && req().status==="completed" ? "done" : "chat";
+    else if(view==="done" && (!req() || req().status!=="completed")) state.view = "chat";
+    else state.view = view;
+    state.preview = false;
+    save(); render();
+  };
+  document.getElementById("resetBtn").onclick = function(){ localStorage.removeItem(KEY); state = fresh(); render(); };
+  render();
+}
+</script>
+</body>
+</html>
